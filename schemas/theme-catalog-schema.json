@@ -36,6 +36,7 @@
           "manifestUrl": { "type": "string", "description": "Raw URL to theme.json." },
           "previewUrl": { "type": "string", "description": "Raw URL to preview.png." },
           "downloadUrl": { "type": "string", "description": "Raw URL to .folicontheme package." },
+          "sizeBytes": { "type": "integer", "minimum": 0, "description": "Package size in bytes." },
           "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$", "description": "SHA256 package hash." },
           "downloads": { "type": "integer" },
           "rating": { "type": "number" },

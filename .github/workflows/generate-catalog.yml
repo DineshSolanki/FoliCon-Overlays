@@ -150,6 +150,7 @@ jobs:
                   "manifestUrl": f"{themes_base_url}/{theme_id}/theme.json",
                   "previewUrl": f"{themes_base_url}/{theme_id}/preview.png",
                   "downloadUrl": f"{themes_base_url}/{theme_id}/{package_filename}",
+                  "sizeBytes": package_size,
                   "sha256": theme_hash,
                   "downloads": t_manifest.get("downloads", 0),
                   "rating": float(t_manifest.get("rating", 5.0)),

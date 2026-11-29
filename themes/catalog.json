@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-14T12:11:08.601124Z",
+  "updatedAt": "2026-11-29T18:00:58.517046Z",
   "themes": [
     {
       "id": "cinema-35mm",
@@ -36,7 +36,8 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      }
+      },
+      "sizeBytes": 129671
     },
     {
       "id": "corporate",
@@ -72,7 +73,8 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      }
+      },
+      "sizeBytes": 1313
     },
     {
       "id": "crimson-noir",
@@ -108,7 +110,8 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      }
+      },
+      "sizeBytes": 113056
     },
     {
       "id": "love",
@@ -146,7 +149,8 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      }
+      },
+      "sizeBytes": 8274880
     },
     {
       "id": "mica-dark-obsidian",
@@ -182,7 +186,8 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      }
+      },
+      "sizeBytes": 1241
     },
     {
       "id": "nordic-pine",
@@ -218,7 +223,8 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      }
+      },
+      "sizeBytes": 121280
     },
     {
       "id": "tokyo-neon",
@@ -254,7 +260,8 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      }
+      },
+      "sizeBytes": 123150
     }
   ]
 }
