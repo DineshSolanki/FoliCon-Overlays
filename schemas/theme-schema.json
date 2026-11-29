@@ -1,0 +1,326 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FoliCon Theme Manifest",
+  "description": "Declarative theme definition for FoliCon community and custom themes.",
+  "type": "object",
+  "required": ["id", "name", "author", "version", "baseTheme", "colors"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON schema reference URL."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 50,
+      "description": "Unique lowercase theme identifier. Must match folder name."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "Human-readable theme display name."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Brief description of the theme visual aesthetic."
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "GitHub username or name of the theme creator."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version string (e.g. '1.0.0')."
+    },
+    "baseTheme": {
+      "type": "string",
+      "enum": ["Dark", "Light"],
+      "description": "Underlying base mode for contrast calibration."
+    },
+    "minAppVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Minimum required FoliCon version (e.g. '5.3.1')."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 30 },
+      "maxItems": 10,
+      "description": "Category tags for search and filtering in the Store."
+    },
+    "colors": {
+      "type": "object",
+      "required": ["background", "cardSurface", "primary", "border", "primaryText"],
+      "properties": {
+        "background": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Main application background canvas color."
+        },
+        "cardSurface": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Cards, panels, queue rows, and container surface color."
+        },
+        "elevatedSurface": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Modals, active tab hovers, flyouts, and dropdowns."
+        },
+        "primary": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Core vibrant brand accent (buttons, active borders, check dots)."
+        },
+        "primaryHover": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Hover highlights and focus rings."
+        },
+        "primaryPressed": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Pressed button state and darker accent shades."
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Secondary highlight or badge fill."
+        },
+        "border": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Card, panel, and control border stroke color."
+        },
+        "primaryText": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "High-contrast text for titles, headings, and values."
+        },
+        "secondaryText": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Accent labels, metadata, and active subtitles."
+        },
+        "thirdText": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Low-emphasis secondary subtitles and descriptions."
+        },
+        "success": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Positive status indicator color."
+        },
+        "warning": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Cautionary status indicator color."
+        },
+        "error": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Error or failure status indicator color."
+        }
+      },
+      "additionalProperties": false
+    },
+    "materials": {
+      "type": "object",
+      "properties": {
+        "backdropOpacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Translucent backdrop opacity ratio for Windows 11 Mica blur (default 0.85)."
+        },
+        "backdropColor": {
+          "type": "string",
+          "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+          "description": "Explicit backdrop tint color."
+        },
+        "heroCardGradient": { "$ref": "#/definitions/gradient" },
+        "heroCardBorder": { "$ref": "#/definitions/gradient" },
+        "primaryActionGradient": { "$ref": "#/definitions/gradient" },
+        "headerGradient": { "$ref": "#/definitions/gradient" },
+        "cardBorderGradient": { "$ref": "#/definitions/gradient" },
+        "folderBadgeGradient": { "$ref": "#/definitions/gradient" }
+      },
+      "additionalProperties": false
+    },
+    "effects": {
+      "type": "object",
+      "properties": {
+        "glowIntensity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0,
+          "description": "Overall glow intensity multiplier (0.0 disables glows)."
+        },
+        "panelOpacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Surface and card panel opacity ratio (0.1 to 1.0)."
+        },
+        "bloomRadius": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Bloom blur radius in DIPs for glowing halos."
+        },
+        "shadowDepth": {
+          "type": "number",
+          "description": "Drop shadow depth distance in DIPs."
+        },
+        "vignetteEnabled": {
+          "type": "boolean",
+          "description": "Whether edge vignette darkening is rendered over wallpapers."
+        }
+      },
+      "additionalProperties": false
+    },
+    "shapes": {
+      "type": "object",
+      "properties": {
+        "panelRadius": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Corner radius for major panels and cards in DIPs."
+        },
+        "buttonRadius": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Corner radius for buttons and interactive controls."
+        },
+        "cardRadius": {
+          "type": "number",
+          "minimum": 0.0,
+          "description": "Corner radius for dashboard cards."
+        }
+      },
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "wallpaper": {
+          "type": "string",
+          "description": "Relative path to 1080p atmospheric wallpaper backdrop (e.g. 'backdrop.jpg')."
+        },
+        "backdrop": {
+          "type": "string",
+          "description": "Alias for wallpaper."
+        },
+        "preview": {
+          "type": "string",
+          "description": "Relative path to preview image."
+        },
+        "movieCard": {
+          "type": "string",
+          "description": "Relative path to Movie card artwork (e.g. 'card_movie.png')."
+        },
+        "tvCard": {
+          "type": "string",
+          "description": "Relative path to TV card artwork (e.g. 'card_tv.png')."
+        },
+        "gameCard": {
+          "type": "string",
+          "description": "Relative path to Game card artwork (e.g. 'card_game.png')."
+        },
+        "autoCard": {
+          "type": "string",
+          "description": "Relative path to Auto card artwork (e.g. 'card_auto.png')."
+        },
+        "brandingGeometry": {
+          "type": "string",
+          "description": "SVG path data string for theme branding vector icon."
+        },
+        "emptyQueueGeometry": {
+          "type": "string",
+          "description": "SVG path data string for empty media queue placeholder icon."
+        }
+      },
+      "additionalProperties": false
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "fontFamily": {
+          "type": "string",
+          "description": "Font family name or comma-separated fallback chain."
+        },
+        "headerScale": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2.0,
+          "description": "Relative scale multiplier for header typography."
+        }
+      },
+      "additionalProperties": false
+    },
+    "previewImageFile": {
+      "type": "string",
+      "description": "Relative file path of preview image (e.g. 'preview.png')."
+    },
+    "preview": {
+      "type": "string",
+      "description": "Alias for previewImageFile."
+    },
+    "xamlPackageFile": {
+      "type": "string",
+      "description": "Optional relative path to custom XAML resource dictionary inside .folicontheme package."
+    }
+  },
+  "definitions": {
+    "gradient": {
+      "type": "object",
+      "required": ["stops"],
+      "properties": {
+        "angle": {
+          "type": "number",
+          "description": "Linear gradient angle in degrees."
+        },
+        "startPoint": {
+          "type": "string",
+          "pattern": "^\\s*-?\\d+(?:\\.\\d+)?\\s*,\\s*-?\\d+(?:\\.\\d+)?\\s*$",
+          "description": "Gradient start point (e.g. '0,0')."
+        },
+        "endPoint": {
+          "type": "string",
+          "pattern": "^\\s*-?\\d+(?:\\.\\d+)?\\s*,\\s*-?\\d+(?:\\.\\d+)?\\s*$",
+          "description": "Gradient end point (e.g. '1,1')."
+        },
+        "stops": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["color", "offset"],
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
+                "description": "Hex stop color."
+              },
+              "offset": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "description": "Gradient offset ratio (0.0 to 1.0)."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

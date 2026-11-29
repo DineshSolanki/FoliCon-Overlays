@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FoliCon Theme Catalog",
+  "description": "Schema for the auto-generated themes/catalog.json in FoliCon-Overlays repository.",
+  "type": "object",
+  "required": ["version", "updatedAt", "themes"],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Catalog schema version."
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of when the catalog was generated."
+    },
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "author", "version", "baseTheme", "manifestUrl"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "description": "Unique theme identifier."
+          },
+          "name": { "type": "string", "description": "Theme display name." },
+          "description": { "type": "string", "description": "Short description." },
+          "author": { "type": "string", "description": "Theme creator." },
+          "version": { "type": "string", "description": "Theme semver string." },
+          "baseTheme": { "type": "string", "enum": ["Dark", "Light"], "description": "Base mode." },
+          "minAppVersion": { "type": "string", "description": "Minimum FoliCon version." },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "manifestUrl": { "type": "string", "description": "Raw URL to theme.json." },
+          "previewUrl": { "type": "string", "description": "Raw URL to preview.png." },
+          "downloadUrl": { "type": "string", "description": "Raw URL to .folicontheme package." },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$", "description": "SHA256 package hash." },
+          "downloads": { "type": "integer" },
+          "rating": { "type": "number" },
+          "palette": {
+            "type": "object",
+            "description": "Preview palette swatches for instant card rendering."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
