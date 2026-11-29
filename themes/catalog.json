@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-29T18:00:58.517046Z",
+  "updatedAt": "2026-11-29T18:26:52.410072Z",
   "themes": [
     {
       "id": "cinema-35mm",
@@ -18,7 +18,8 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/cinema-35mm/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/cinema-35mm/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/cinema-35mm/cinema-35mm.folicontheme",
-      "sha256": "401c628da3e5c21dbd5d801dee3c874aa7205f66094e447bc1e100f7bf3f7e98",
+      "sizeBytes": 129206,
+      "sha256": "6ed0608f03b2b239a22664bf08fb92f15a799f8810555f64225bdf8ca9b04a20",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -36,8 +37,7 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      },
-      "sizeBytes": 129206
+      }
     },
     {
       "id": "corporate",
@@ -55,7 +55,8 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/corporate/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/corporate/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/corporate/corporate.folicontheme",
-      "sha256": "f8c9df8111f0b6a64cf9b4fde93103c9ac1a6dafdefa18c63ffe278683d4ba5a",
+      "sizeBytes": 1299,
+      "sha256": "ab61d36e86513365a4057863bd78c430ec97a571ef500fac123e740d3ed48442",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -73,8 +74,7 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      },
-      "sizeBytes": 1299
+      }
     },
     {
       "id": "crimson-noir",
@@ -92,7 +92,8 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/crimson-noir/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/crimson-noir/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/crimson-noir/crimson-noir.folicontheme",
-      "sha256": "906a63438abadc85dbcb1636972399a92d2611e7e3a050ac71d480efcd6636b6",
+      "sizeBytes": 112665,
+      "sha256": "9352a8e4688a8f54097104743eaf17a034e61e014ef5bca7f2d1d54b360e59a4",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -110,8 +111,7 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      },
-      "sizeBytes": 112665
+      }
     },
     {
       "id": "love",
@@ -131,7 +131,8 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/love/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/love/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/love/love.folicontheme",
-      "sha256": "2e6636db63fb86974853aabf0070a37fcad02c420d5b7c2a2b906b13494e42bd",
+      "sizeBytes": 8275389,
+      "sha256": "31f5b7c531304d5534af7123766915d6ac0f8291c27de8a2731510862eab1156",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -149,8 +150,7 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      },
-      "sizeBytes": 8275389
+      }
     },
     {
       "id": "mica-dark-obsidian",
@@ -168,7 +168,8 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/mica-dark-obsidian/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/mica-dark-obsidian/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/mica-dark-obsidian/mica-dark-obsidian.folicontheme",
-      "sha256": "7e8ced28d352d25af8120f3c6201e1e5bba753b081c4bca726c0e0dfb19c0514",
+      "sizeBytes": 1225,
+      "sha256": "30aad98a5009790f7cff45f28b5bf01092aa8a86e55b1eaf4e91feb5c1146cd4",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -186,8 +187,7 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      },
-      "sizeBytes": 1225
+      }
     },
     {
       "id": "nordic-pine",
@@ -205,7 +205,8 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/nordic-pine/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/nordic-pine/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/nordic-pine/nordic-pine.folicontheme",
-      "sha256": "c455c1b9501ed2cd0d468b48086276166ea86996f3a2355e6039c2c689814958",
+      "sizeBytes": 120636,
+      "sha256": "4f156362b5f006f661274c65ab61166288dc3c4717281872f5df2bf23b93e978",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -223,8 +224,7 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      },
-      "sizeBytes": 120636
+      }
     },
     {
       "id": "tokyo-neon",
@@ -242,7 +242,8 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/tokyo-neon/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/tokyo-neon/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/tokyo-neon/tokyo-neon.folicontheme",
-      "sha256": "50447aab83236c459826227a15f46e5d5187f6f5b1f8160787c983f960e2a842",
+      "sizeBytes": 122601,
+      "sha256": "6d2d51d91f07460734bd771d302aa77ef9663fdaaa32862fa0d2205403bc020e",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -260,8 +261,7 @@
         "success": "#10B981",
         "warning": "#F59E0B",
         "error": "#EF4444"
-      },
-      "sizeBytes": 122601
+      }
     }
   ]
 }
