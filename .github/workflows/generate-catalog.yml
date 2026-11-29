@@ -5,6 +5,7 @@ on:
     branches: [ main ]
     paths:
       - 'overlays/**'
+      - 'themes/**'
   workflow_dispatch:
 
 jobs:
@@ -15,27 +16,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate catalog.json
+      - name: Generate Catalogs (Overlays and Themes)
         run: |
-          echo "Generating catalog from overlay manifests..."
+          echo "Generating catalogs from overlay and theme manifests..."
           python3 - <<'PYEOF'
-          import json, os, glob, hashlib
+          import json, os, glob, hashlib, zipfile
           from datetime import datetime, timezone
 
           def get_sha256(filepath):
               sha256_hash = hashlib.sha256()
               with open(filepath, "rb") as f:
-                  for byte_block in iter(lambda: f.read(4096), b""):
+                  for byte_block in iter(lambda: f.read(65536), b""):
                       sha256_hash.update(byte_block)
               return sha256_hash.hexdigest()
 
+          repo_name = os.environ.get("GITHUB_REPOSITORY", "${{ github.repository }}")
+
+          # -------------------------------------------------------------------------
+          # 1. OVERLAYS CATALOG GENERATION
+          # -------------------------------------------------------------------------
           overlays = []
           for manifest_path in sorted(glob.glob("overlays/*/manifest.json")):
-              with open(manifest_path) as f:
+              with open(manifest_path, "r", encoding="utf-8") as f:
                   manifest = json.load(f)
 
               overlay_id = manifest["id"]
-              base_url = f"https://raw.githubusercontent.com/${{ github.repository }}/main/overlays"
+              base_url = f"https://raw.githubusercontent.com/{repo_name}/main/overlays"
               overlay_dir = os.path.dirname(manifest_path)
 
               # Compute actual total size and verify/update hashes
@@ -48,13 +54,11 @@ jobs:
                   asset_path = os.path.join(overlay_dir, asset)
                   if os.path.isfile(asset_path):
                       computed_size += os.path.getsize(asset_path)
-
-                      # Calculate actual hash
                       actual_hash = get_sha256(asset_path)
                       expected_hash = manifest_hashes.get(asset)
 
                       if actual_hash != expected_hash:
-                          print(f"  [FIX] Hash mismatch for {overlay_id}/{asset}: expected {expected_hash}, got {actual_hash}")
+                          print(f"  [FIX] Hash mismatch for overlay {overlay_id}/{asset}: expected {expected_hash}, got {actual_hash}")
                           manifest_hashes[asset] = actual_hash
                           manifest_changed = True
 
@@ -62,10 +66,10 @@ jobs:
                   manifest["sha256"] = manifest_hashes
                   manifest["sizeBytes"] = computed_size
                   manifest["updatedAt"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
-                  with open(manifest_path, "w") as f:
+                  with open(manifest_path, "w", encoding="utf-8") as f:
                       json.dump(manifest, f, indent=2)
                       f.write("\n")
-                  print(f"  Updated manifest.json for {overlay_id}")
+                  print(f"  Updated manifest.json for overlay {overlay_id}")
 
               entry = {
                   "id": overlay_id,
@@ -84,34 +88,106 @@ jobs:
               }
               overlays.append(entry)
 
-          generated_at = datetime.now(timezone.utc)
-
-          catalog = {
+          overlay_catalog = {
               "schemaVersion": 1,
-              "generatedAt": generated_at.isoformat(),
+              "generatedAt": datetime.now(timezone.utc).isoformat(),
               "overlays": overlays
           }
 
-          with open("catalog.json", "w") as f:
-              json.dump(catalog, f, indent=2)
+          with open("catalog.json", "w", encoding="utf-8") as f:
+              json.dump(overlay_catalog, f, indent=2)
               f.write("\n")
+          print(f"Generated overlays catalog with {len(overlays)} overlays")
 
-          print(f"Generated catalog with {len(overlays)} overlays")
+          # -------------------------------------------------------------------------
+          # 2. THEMES CATALOG & PACKAGING GENERATION
+          # -------------------------------------------------------------------------
+          MAX_THEME_PACKAGE_BYTES = 10 * 1024 * 1024 # 10 MB FoliCon limit
+          themes = []
+          themes_base_url = f"https://raw.githubusercontent.com/{repo_name}/main/themes"
 
-          # Regenerate the README gallery table, newest overlays first
+          for theme_dir in sorted(glob.glob("themes/*")):
+              if not os.path.isdir(theme_dir):
+                  continue
+              theme_manifest_path = os.path.join(theme_dir, "theme.json")
+              if not os.path.isfile(theme_manifest_path):
+                  continue
+
+              with open(theme_manifest_path, "r", encoding="utf-8") as f:
+                  t_manifest = json.load(f)
+
+              theme_id = t_manifest.get("id", os.path.basename(theme_dir))
+              package_filename = f"{theme_id}.folicontheme"
+              package_path = os.path.join(theme_dir, package_filename)
+
+              # Auto-package or refresh .folicontheme zip bundle
+              # The zip should contain all files in the theme folder except the .folicontheme itself
+              files_to_pack = [
+                  fn for fn in sorted(os.listdir(theme_dir))
+                  if fn != package_filename and os.path.isfile(os.path.join(theme_dir, fn))
+              ]
+
+              with zipfile.ZipFile(package_path, "w", zipfile.ZIP_DEFLATED) as zf:
+                  for fn in files_to_pack:
+                      file_full_path = os.path.join(theme_dir, fn)
+                      zf.write(file_full_path, arcname=fn)
+
+              package_size = os.path.getsize(package_path)
+              if package_size > MAX_THEME_PACKAGE_BYTES:
+                  print(f"  [WARNING] Theme package {theme_id} exceeds 10MB: {package_size} bytes")
+
+              theme_hash = get_sha256(package_path)
+
+              t_entry = {
+                  "id": theme_id,
+                  "name": t_manifest.get("name", theme_id),
+                  "description": t_manifest.get("description", ""),
+                  "author": t_manifest.get("author", "Community"),
+                  "version": t_manifest.get("version", "1.0.0"),
+                  "baseTheme": t_manifest.get("baseTheme", "Dark"),
+                  "minAppVersion": t_manifest.get("minAppVersion", "5.3.1"),
+                  "tags": t_manifest.get("tags", ["Community"]),
+                  "manifestUrl": f"{themes_base_url}/{theme_id}/theme.json",
+                  "previewUrl": f"{themes_base_url}/{theme_id}/preview.png",
+                  "downloadUrl": f"{themes_base_url}/{theme_id}/{package_filename}",
+                  "sha256": theme_hash,
+                  "downloads": t_manifest.get("downloads", 0),
+                  "rating": float(t_manifest.get("rating", 5.0)),
+                  "palette": t_manifest.get("colors", {})
+              }
+              themes.append(t_entry)
+              print(f"  Packaged theme {theme_id} ({package_size / 1024 / 1024:.2f} MB, sha256: {theme_hash[:8]}...)")
+
+          theme_catalog = {
+              "version": 1,
+              "updatedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+              "themes": themes
+          }
+
+          os.makedirs("themes", exist_ok=True)
+          with open(os.path.join("themes", "catalog.json"), "w", encoding="utf-8") as f:
+              json.dump(theme_catalog, f, indent=2)
+              f.write("\n")
+          print(f"Generated themes catalog with {len(themes)} themes")
+
+          # -------------------------------------------------------------------------
+          # 3. REGENERATE README.MD GALLERIES (OVERLAYS & THEMES)
+          # -------------------------------------------------------------------------
           def parse_date(value):
               if not value:
                   return datetime.min.replace(tzinfo=timezone.utc)
               return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
-          sorted_overlays = sorted(overlays, key=lambda o: parse_date(o.get("createdAt")), reverse=True)
+          generated_at = datetime.now(timezone.utc)
 
-          rows = []
+          # Overlays Gallery
+          sorted_overlays = sorted(overlays, key=lambda o: parse_date(o.get("createdAt")), reverse=True)
+          overlay_rows = []
           for o in sorted_overlays:
               is_new = (generated_at - parse_date(o.get("createdAt"))).days < 30
               badge = " 🆕" if is_new else ""
               tags = ", ".join(o.get("tags", []))
-              rows.append(
+              overlay_rows.append(
                   f"| <img src=\"{o['previewUrl']}\" width=\"80\" alt=\"{o['displayName']}\"> "
                   f"| **{o['displayName']}**{badge} "
                   f"| [{o['author']}](https://github.com/{o['author']}) "
@@ -119,27 +195,54 @@ jobs:
                   f"| {tags} |"
               )
 
-          table = "| Preview | Overlay | Author | Version | Tags |\n|---|---|---|---|---|\n" + "\n".join(rows)
+          overlay_table = "| Preview | Overlay | Author | Version | Tags |\n|---|---|---|---|---|\n" + "\n".join(overlay_rows)
 
-          with open("README.md") as f:
+          # Themes Gallery
+          theme_rows = []
+          for t in themes:
+              author_str = t['author']
+              author_link = f"[{author_str}](https://github.com/{author_str})" if " " not in author_str else author_str
+              tags = ", ".join(t.get("tags", []))
+              theme_rows.append(
+                  f"| <img src=\"{t['previewUrl']}\" width=\"160\" alt=\"{t['name']}\"> "
+                  f"| **{t['name']}** "
+                  f"| {author_link} "
+                  f"| {t['version']} "
+                  f"| {t['baseTheme']} "
+                  f"| {tags} |"
+              )
+
+          theme_table = "| Preview | Theme | Author | Version | Base Theme | Tags |\n|---|---|---|---|---|---|\n" + "\n".join(theme_rows)
+
+          with open("README.md", "r", encoding="utf-8") as f:
               readme = f.read()
 
-          start_marker = "<!-- OVERLAY_GALLERY:START -->"
-          end_marker = "<!-- OVERLAY_GALLERY:END -->"
-          start = readme.index(start_marker) + len(start_marker)
-          end = readme.index(end_marker)
-          readme = readme[:start] + "\n" + table + "\n" + readme[end:]
+          # Replace Overlay gallery
+          ov_start = "<!-- OVERLAY_GALLERY:START -->"
+          ov_end = "<!-- OVERLAY_GALLERY:END -->"
+          if ov_start in readme and ov_end in readme:
+              start_idx = readme.index(ov_start) + len(ov_start)
+              end_idx = readme.index(ov_end)
+              readme = readme[:start_idx] + "\n" + overlay_table + "\n" + readme[end_idx:]
 
-          with open("README.md", "w") as f:
+          # Replace Theme gallery
+          th_start = "<!-- THEME_GALLERY:START -->"
+          th_end = "<!-- THEME_GALLERY:END -->"
+          if th_start in readme and th_end in readme:
+              start_idx = readme.index(th_start) + len(th_start)
+              end_idx = readme.index(th_end)
+              readme = readme[:start_idx] + "\n" + theme_table + "\n" + readme[end_idx:]
+
+          with open("README.md", "w", encoding="utf-8") as f:
               f.write(readme)
 
-          print("Updated README gallery table")
+          print("Successfully updated README overlay and theme galleries")
           PYEOF
 
-      - name: Commit catalog and updated manifests
+      - name: Commit catalog, packages, and gallery updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add catalog.json overlays/*/manifest.json README.md
-          git diff --staged --quiet || git commit -m "chore: update catalog.json, manifests, and gallery [skip ci]"
+          git add catalog.json overlays/*/manifest.json themes/catalog.json themes/*/*.folicontheme themes/*/theme.json README.md
+          git diff --staged --quiet || git commit -m "chore: update catalogs, theme packages, and galleries [skip ci]"
           git push

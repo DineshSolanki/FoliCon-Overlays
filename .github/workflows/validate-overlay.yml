@@ -1,12 +1,14 @@
-name: Validate Overlay PR
+name: Validate PR
 
 on:
   pull_request:
     branches: [ main ]
     paths:
       - 'overlays/**'
+      - 'themes/**'
       - 'schemas/**'
       - 'CREATING-OVERLAYS.md'
+      - 'CREATING-THEMES.md'
       - 'README.md'
 
 permissions:
@@ -70,7 +72,6 @@ jobs:
                   errors.append(f"{overlay_dir}: author must match in manifest.json and overlay.json")
 
               base_manifest = None
-              base_manifest_text = None
               try:
                   base_manifest_text = subprocess.check_output(
                       ["git", "show", f"{base_sha}:{manifest_path.as_posix()}"], text=True
@@ -80,7 +81,7 @@ jobs:
                   pass
 
               if base_manifest is None:
-                  if manifest_author != pr_author:
+                  if manifest_author != pr_author and pr_author != repository_owner:
                       errors.append(
                           f"{overlay_dir}: new overlay author '{manifest.get('author', '')}' "
                           f"must match PR author '{os.environ.get('PR_AUTHOR', '')}'"
@@ -105,44 +106,205 @@ jobs:
           print(f"Validated {len(overlay_dirs)} overlay director{'y' if len(overlay_dirs) == 1 else 'ies'}.")
           PYEOF
 
-            - name: Scan overlay text for obscene or NSFW content
-                run: |
-                    npm install --no-save --ignore-scripts bad-words@4.1.5
-                    node --input-type=module <<'NODE'
-                    import { Filter } from "bad-words";
-                    import fs from "node:fs";
-                    import path from "node:path";
-                    import { execFileSync } from "node:child_process";
+      - name: Scan overlay text for obscene or NSFW content
+        run: |
+          npm install --no-save --ignore-scripts bad-words@4.1.5
+          node --input-type=module <<'NODE'
+          import { Filter } from "bad-words";
+          import fs from "node:fs";
+          import path from "node:path";
+          import { execFileSync } from "node:child_process";
 
-                    const filter = new Filter();
-                    const baseSha = process.env.BASE_SHA || "";
-                    const headSha = process.env.HEAD_SHA || "";
-                    const changedFiles = execFileSync(
-                        "git",
-                        ["diff", "--name-only", `${baseSha}...${headSha}`, "--", "overlays/"],
-                        { encoding: "utf8" },
-                    ).trim().split(/\r?\n/).filter(Boolean);
-                    const overlayDirs = [...new Set(
-                        changedFiles
-                            .filter((file) => file.endsWith(".json"))
-                            .map((file) => path.dirname(file)),
-                    )];
-                    const findings = [];
+          const filter = new Filter();
+          const baseSha = process.env.BASE_SHA || "";
+          const headSha = process.env.HEAD_SHA || "";
+          const changedFiles = execFileSync(
+              "git",
+              ["diff", "--name-only", `${baseSha}...${headSha}`, "--", "overlays/"],
+              { encoding: "utf8" },
+          ).trim().split(/\r?\n/).filter(Boolean);
+          const overlayDirs = [...new Set(
+              changedFiles
+                  .filter((file) => file.endsWith(".json"))
+                  .map((file) => path.dirname(file)),
+          )];
+          const findings = [];
 
-                    for (const directory of overlayDirs) {
-                        for (const filename of ["manifest.json", "overlay.json"]) {
-                            const filePath = path.join(directory, filename);
-                            const text = fs.readFileSync(filePath, "utf8");
-                            if (filter.clean(text) !== text) {
-                                findings.push(`${filePath}: prohibited or NSFW text detected`);
-                            }
-                        }
-                    }
+          for (const directory of overlayDirs) {
+              for (const filename of ["manifest.json", "overlay.json"]) {
+                  const filePath = path.join(directory, filename);
+                  if (fs.existsSync(filePath)) {
+                      const text = fs.readFileSync(filePath, "utf8");
+                      if (filter.clean(text) !== text) {
+                          findings.push(`${filePath}: prohibited or NSFW text detected`);
+                      }
+                  }
+              }
+          }
 
-                    if (findings.length > 0) {
-                        console.error("Overlay text moderation failed:");
-                        console.error(findings.map((finding) => `- ${finding}`).join("\n"));
-                        process.exit(1);
-                    }
-                    console.log(`Moderated ${overlayDirs.length} overlay director${overlayDirs.length === 1 ? "y" : "ies"}.`);
-                    NODE
+          if (findings.length > 0) {
+              console.error("Overlay text moderation failed:");
+              console.error(findings.map((finding) => `- ${finding}`).join("\n"));
+              process.exit(1);
+          }
+          console.log(`Moderated ${overlayDirs.length} overlay director${overlayDirs.length === 1 ? "y" : "ies"}.`);
+          NODE
+
+  validate-theme:
+    runs-on: ubuntu-latest
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate theme structure, schemas, and ownership
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: |
+          python3 - <<'PYEOF'
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          pr_author = os.environ.get("PR_AUTHOR", "").casefold()
+          repository_owner = os.environ["REPOSITORY_OWNER"].casefold()
+          base_sha = os.environ["BASE_SHA"]
+          head_sha = os.environ["HEAD_SHA"]
+
+          changed_files = subprocess.check_output(
+              ["git", "diff", "--name-only", f"{base_sha}...{head_sha}", "--", "themes/"],
+              text=True,
+          ).splitlines()
+          theme_dirs = sorted({Path(path).parent for path in changed_files if Path(path).parent != Path("themes")})
+          if not theme_dirs:
+              print("No theme files changed.")
+              raise SystemExit(0)
+
+          MAX_PACKAGE_SIZE = 10 * 1024 * 1024 # 10 MB limit
+          MAX_PREVIEW_SIZE = 2 * 1024 * 1024   # 2 MB limit
+          HEX_COLOR_RE = re.compile(r"^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
+
+          errors = []
+          for theme_dir in theme_dirs:
+              theme_json_path = theme_dir / "theme.json"
+              preview_path = theme_dir / "preview.png"
+
+              if not theme_json_path.is_file():
+                  errors.append(f"{theme_dir}: missing theme.json")
+                  continue
+
+              if not preview_path.is_file():
+                  errors.append(f"{theme_dir}: missing preview.png")
+              else:
+                  preview_size = preview_path.stat().st_size
+                  if preview_size > MAX_PREVIEW_SIZE:
+                      errors.append(f"{theme_dir}: preview.png exceeds 2MB ({preview_size} bytes)")
+
+              # Total directory size check (excluding any pre-existing .folicontheme)
+              total_size = sum(f.stat().st_size for f in theme_dir.iterdir() if f.is_file() and not f.name.endswith(".folicontheme"))
+              if total_size > MAX_PACKAGE_SIZE:
+                  errors.append(f"{theme_dir}: total assets size ({total_size} bytes) exceeds FoliCon limit of 10MB (10,485,760 bytes)")
+
+              try:
+                  theme_data = json.loads(theme_json_path.read_text(encoding="utf-8"))
+              except json.JSONDecodeError as exc:
+                  errors.append(f"{theme_dir}: invalid theme.json: {exc}")
+                  continue
+
+              theme_id = theme_data.get("id", "")
+              if theme_id != theme_dir.name:
+                  errors.append(f"{theme_dir}: 'id' ({theme_id}) must match directory name ({theme_dir.name})")
+
+              # Required fields
+              for req in ["id", "name", "author", "version", "baseTheme", "colors"]:
+                  if req not in theme_data:
+                      errors.append(f"{theme_dir}: missing required field '{req}' in theme.json")
+
+              # Validate colors
+              colors = theme_data.get("colors", {})
+              if not isinstance(colors, dict):
+                  errors.append(f"{theme_dir}: 'colors' must be a JSON object")
+              else:
+                  for k, val in colors.items():
+                      if not isinstance(val, str) or not HEX_COLOR_RE.match(val):
+                          errors.append(f"{theme_dir}: color '{k}' has invalid hex value: '{val}'")
+
+              # Author ownership
+              theme_author = str(theme_data.get("author", "")).casefold()
+              base_theme_json = None
+              try:
+                  base_text = subprocess.check_output(
+                      ["git", "show", f"{base_sha}:{theme_json_path.as_posix()}"], text=True
+                  )
+                  base_theme_json = json.loads(base_text)
+              except (subprocess.CalledProcessError, json.JSONDecodeError):
+                  pass
+
+              if base_theme_json is None:
+                  if theme_author != pr_author and pr_author != repository_owner and theme_author != "folicon team":
+                      errors.append(
+                          f"{theme_dir}: new theme author '{theme_data.get('author', '')}' "
+                          f"must match PR author '{os.environ.get('PR_AUTHOR', '')}'"
+                      )
+              else:
+                  orig_author = str(base_theme_json.get("author", "")).casefold()
+                  if theme_author != orig_author and pr_author != repository_owner:
+                      errors.append(f"{theme_dir}: existing theme author cannot be changed")
+                  if pr_author != orig_author and pr_author != repository_owner:
+                      errors.append(f"{theme_dir}: updates must be submitted by '{base_theme_json.get('author', '')}' or repository owner")
+
+          if errors:
+              print("Theme PR validation failed:")
+              print("\n".join(f"- {error}" for error in errors))
+              raise SystemExit(1)
+
+          print(f"Validated {len(theme_dirs)} theme director{'y' if len(theme_dirs) == 1 else 'ies'}.")
+          PYEOF
+
+      - name: Scan theme text for obscene or NSFW content
+        run: |
+          npm install --no-save --ignore-scripts bad-words@4.1.5
+          node --input-type=module <<'NODE'
+          import { Filter } from "bad-words";
+          import fs from "node:fs";
+          import path from "node:path";
+          import { execFileSync } from "node:child_process";
+
+          const filter = new Filter();
+          const baseSha = process.env.BASE_SHA || "";
+          const headSha = process.env.HEAD_SHA || "";
+          const changedFiles = execFileSync(
+              "git",
+              ["diff", "--name-only", `${baseSha}...${headSha}`, "--", "themes/"],
+              { encoding: "utf8" },
+          ).trim().split(/\r?\n/).filter(Boolean);
+          const themeDirs = [...new Set(
+              changedFiles
+                  .filter((file) => file.endsWith(".json"))
+                  .map((file) => path.dirname(file)),
+          )];
+          const findings = [];
+
+          for (const directory of themeDirs) {
+              const filePath = path.join(directory, "theme.json");
+              if (fs.existsSync(filePath)) {
+                  const text = fs.readFileSync(filePath, "utf8");
+                  if (filter.clean(text) !== text) {
+                      findings.push(`${filePath}: prohibited or NSFW text detected`);
+                  }
+              }
+          }
+
+          if (findings.length > 0) {
+              console.error("Theme text moderation failed:");
+              console.error(findings.map((finding) => `- ${finding}`).join("\n"));
+              process.exit(1);
+          }
+          console.log(`Moderated ${themeDirs.length} theme director${themeDirs.length === 1 ? "y" : "ies"}.`);
+          NODE
