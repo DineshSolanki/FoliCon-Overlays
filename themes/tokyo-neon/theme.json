@@ -1,0 +1,49 @@
+{
+  "id": "tokyo-neon",
+  "name": "Tokyo Neon",
+  "description": "High-energy cyberpunk palette with electric cyan on pitch-black.",
+  "author": "FoliCon Team",
+  "version": "1.0.0",
+  "baseTheme": "Dark",
+  "minAppVersion": "5.3.1",
+  "tags": [
+    "Community",
+    "Cyberpunk",
+    "Neon"
+  ],
+  "colors": {
+    "background": "#0B0E17",
+    "cardSurface": "#111827",
+    "elevatedSurface": "#1F2937",
+    "primary": "#088395",
+    "primaryHover": "#0A9396",
+    "primaryPressed": "#005F73",
+    "accent": "#FF2A85",
+    "border": "#1E293B",
+    "primaryText": "#F8FAFC",
+    "secondaryText": "#94A3B8",
+    "thirdText": "#64748B",
+    "success": "#10B981",
+    "warning": "#F59E0B",
+    "error": "#EF4444"
+  },
+  "effects": {
+    "glowIntensity": 0.9,
+    "panelOpacity": 0.85,
+    "bloomRadius": 22.0,
+    "shadowDepth": 0.0,
+    "vignetteEnabled": true
+  },
+  "shapes": {
+    "panelRadius": 8.0,
+    "buttonRadius": 6.0,
+    "cardRadius": 8.0
+  },
+  "assets": {
+    "wallpaper": "backdrop.jpg",
+    "brandingGeometry": "M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5",
+    "backdrop": "backdrop.jpg"
+  },
+  "previewImageFile": "preview.png",
+  "$schema": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/schemas/theme-v1.json"
+}

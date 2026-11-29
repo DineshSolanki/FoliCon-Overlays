@@ -1,0 +1,48 @@
+{
+  "id": "crimson-noir",
+  "name": "Crimson Noir",
+  "description": "Dramatic velvety noir with blood-crimson and ruby highlights.",
+  "author": "FoliCon Community",
+  "version": "1.0.0",
+  "baseTheme": "Dark",
+  "minAppVersion": "5.3.1",
+  "tags": [
+    "Community",
+    "Noir",
+    "Crimson"
+  ],
+  "colors": {
+    "background": "#0F0E11",
+    "cardSurface": "#160C0E",
+    "elevatedSurface": "#221114",
+    "primary": "#E11D48",
+    "primaryHover": "#F43F5E",
+    "primaryPressed": "#BE123C",
+    "accent": "#FDA4AF",
+    "border": "#3A151C",
+    "primaryText": "#FFF1F2",
+    "secondaryText": "#FECDD3",
+    "thirdText": "#FDA4AF",
+    "success": "#10B981",
+    "warning": "#F59E0B",
+    "error": "#EF4444"
+  },
+  "effects": {
+    "glowIntensity": 0.75,
+    "panelOpacity": 0.94,
+    "bloomRadius": 20.0,
+    "shadowDepth": 0.0,
+    "vignetteEnabled": true
+  },
+  "shapes": {
+    "panelRadius": 10.0,
+    "buttonRadius": 8.0,
+    "cardRadius": 10.0
+  },
+  "assets": {
+    "wallpaper": "backdrop.jpg",
+    "backdrop": "backdrop.jpg"
+  },
+  "previewImageFile": "preview.png",
+  "$schema": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/schemas/theme-v1.json"
+}

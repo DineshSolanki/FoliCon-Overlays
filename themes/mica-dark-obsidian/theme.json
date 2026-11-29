@@ -1,0 +1,44 @@
+{
+  "id": "mica-dark-obsidian",
+  "name": "Mica Dark Obsidian",
+  "description": "Ultra-deep onyx and obsidian with royal amethyst highlights.",
+  "author": "FoliCon Team",
+  "version": "1.0.0",
+  "baseTheme": "Dark",
+  "minAppVersion": "5.3.1",
+  "tags": [
+    "Community",
+    "Obsidian",
+    "Amethyst"
+  ],
+  "colors": {
+    "background": "#090D16",
+    "cardSurface": "#101626",
+    "elevatedSurface": "#182038",
+    "primary": "#8B5CF6",
+    "primaryHover": "#A78BFA",
+    "primaryPressed": "#7C3AED",
+    "accent": "#C4B5FD",
+    "border": "#1F2B48",
+    "primaryText": "#F8FAFC",
+    "secondaryText": "#94A3B8",
+    "thirdText": "#64748B",
+    "success": "#10B981",
+    "warning": "#F59E0B",
+    "error": "#EF4444"
+  },
+  "effects": {
+    "glowIntensity": 0.6,
+    "panelOpacity": 0.85,
+    "bloomRadius": 18.0,
+    "shadowDepth": 0.0,
+    "vignetteEnabled": true
+  },
+  "shapes": {
+    "panelRadius": 8.0,
+    "buttonRadius": 6.0,
+    "cardRadius": 8.0
+  },
+  "$schema": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/schemas/theme-v1.json",
+  "previewImageFile": "preview.png"
+}

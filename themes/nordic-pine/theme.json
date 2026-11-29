@@ -1,0 +1,48 @@
+{
+  "id": "nordic-pine",
+  "name": "Nordic Pine",
+  "description": "Calm Scandinavian forest tones with deep evergreen and emerald accents.",
+  "author": "FoliCon Team",
+  "version": "1.0.0",
+  "baseTheme": "Dark",
+  "minAppVersion": "5.3.1",
+  "tags": [
+    "Community",
+    "Nature",
+    "Calm"
+  ],
+  "colors": {
+    "background": "#0C1613",
+    "cardSurface": "#13221E",
+    "elevatedSurface": "#1B302B",
+    "primary": "#10B981",
+    "primaryHover": "#34D399",
+    "primaryPressed": "#059669",
+    "accent": "#6EE7B7",
+    "border": "#24423A",
+    "primaryText": "#ECFDF5",
+    "secondaryText": "#A7F3D0",
+    "thirdText": "#6EE7B7",
+    "success": "#10B981",
+    "warning": "#F59E0B",
+    "error": "#EF4444"
+  },
+  "effects": {
+    "glowIntensity": 0.4,
+    "panelOpacity": 0.85,
+    "bloomRadius": 14.0,
+    "shadowDepth": 0.0,
+    "vignetteEnabled": true
+  },
+  "shapes": {
+    "panelRadius": 10.0,
+    "buttonRadius": 8.0,
+    "cardRadius": 10.0
+  },
+  "assets": {
+    "wallpaper": "backdrop.jpg",
+    "backdrop": "backdrop.jpg"
+  },
+  "previewImageFile": "preview.png",
+  "$schema": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/schemas/theme-v1.json"
+}

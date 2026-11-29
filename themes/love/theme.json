@@ -1,0 +1,56 @@
+{
+  "id": "love",
+  "name": "Love",
+  "description": "Romantic twilight atmosphere with luminous neon heart accents, cherry blossom glow, and scenic living UI.",
+  "author": "FoliCon Team",
+  "version": "1.0.0",
+  "baseTheme": "Dark",
+  "minAppVersion": "5.3.1",
+  "tags": [
+    "Community",
+    "Romantic",
+    "Neon",
+    "Love",
+    "Living"
+  ],
+  "colors": {
+    "background": "#080610",
+    "cardSurface": "#150F18",
+    "elevatedSurface": "#201424",
+    "primary": "#FF4D7D",
+    "primaryHover": "#FF8CB3",
+    "primaryPressed": "#D6285A",
+    "accent": "#FF8CB3",
+    "border": "#4A2B46",
+    "primaryText": "#FFFFFF",
+    "secondaryText": "#DCD0D8",
+    "thirdText": "#A8929F",
+    "success": "#10B981",
+    "warning": "#F59E0B",
+    "error": "#EF4444"
+  },
+  "effects": {
+    "glowIntensity": 0.85,
+    "panelOpacity": 0.92,
+    "bloomRadius": 26.0,
+    "shadowDepth": 0.0,
+    "vignetteEnabled": true
+  },
+  "shapes": {
+    "panelRadius": 12.0,
+    "buttonRadius": 10.0,
+    "cardRadius": 12.0
+  },
+  "assets": {
+    "wallpaper": "backdrop.png",
+    "movieCard": "card_movie.png",
+    "tvCard": "card_tv.png",
+    "gameCard": "card_game.png",
+    "autoCard": "card_auto.png",
+    "brandingGeometry": "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z",
+    "emptyQueueGeometry": "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z",
+    "backdrop": "backdrop.png"
+  },
+  "previewImageFile": "preview.png",
+  "$schema": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/schemas/theme-v1.json"
+}
