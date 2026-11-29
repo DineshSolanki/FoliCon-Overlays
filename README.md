@@ -1,59 +1,98 @@
-# FoliCon-Overlays
+# FoliCon Overlays & Themes
 
-Community overlay repository for [FoliCon](https://github.com/DineshSolanki/FoliCon).
+Official community catalog for [FoliCon](https://github.com/DineshSolanki/FoliCon) — the ultimate media folder icon generator for Windows.
 
-## What are overlays?
+This repository powers FoliCon's in-app **Overlay Store** and **Theme Store**, allowing users to browse, preview, and install community creations with a single click.
 
-Overlays define custom poster icon styles — mockup frames, rating badges, title text, and layer compositions. FoliCon's Overlay Store lets you browse and install overlays from this repository with one click.
+---
 
-## Overlay Gallery
+## 🎨 Themes Gallery
 
-Newest overlays first. 🆕 marks overlays added in the last 30 days. This table is auto-generated from `catalog.json` — do not edit it manually.
+Immersive living themes featuring custom palettes, mica/acrylic blur effects, ambient backdrops, and card artwork. Auto-generated from [`themes/catalog.json`](themes/catalog.json).
+
+<!-- THEME_GALLERY:START -->
+| Preview | Theme | Author | Version | Base Theme | Tags |
+|---|---|---|---|---|---|
+| <img src="https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/cinema-35mm/preview.png" width="160" alt="Cinema 35mm"> | **Cinema 35mm** | FoliCon Team | 1.0.0 | Dark | Community, Cinematic, Warm |
+| <img src="https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/corporate/preview.png" width="160" alt="Corporate Modern"> | **Corporate Modern** | FoliCon Team | 1.0.0 | Dark | Community, Minimal, Productivity |
+| <img src="https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/crimson-noir/preview.png" width="160" alt="Crimson Noir"> | **Crimson Noir** | FoliCon Community | 1.0.0 | Dark | Community, Noir, Crimson |
+| <img src="https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/love/preview.png" width="160" alt="Love"> | **Love** | FoliCon Team | 1.0.0 | Dark | Community, Romantic, Neon, Love, Living |
+| <img src="https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/mica-dark-obsidian/preview.png" width="160" alt="Mica Dark Obsidian"> | **Mica Dark Obsidian** | FoliCon Team | 1.0.0 | Dark | Community, Obsidian, Amethyst |
+| <img src="https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/nordic-pine/preview.png" width="160" alt="Nordic Pine"> | **Nordic Pine** | FoliCon Team | 1.0.0 | Dark | Community, Nature, Calm |
+| <img src="https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/tokyo-neon/preview.png" width="160" alt="Tokyo Neon"> | **Tokyo Neon** | FoliCon Team | 1.0.0 | Dark | Community, Cyberpunk, Neon |
+<!-- THEME_GALLERY:END -->
+
+---
+
+## 🖼️ Overlays Gallery
+
+Custom poster icon frames, mockup jewel cases, rating badges, and layer compositions. Auto-generated from [`catalog.json`](catalog.json).
 
 <!-- OVERLAY_GALLERY:START -->
 | Preview | Overlay | Author | Version | Tags |
 |---|---|---|---|---|
-| <img src="https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/overlays/doraemon-dream-pocket/preview.png" width="80" alt="Doraemon Dream Pocket"> | **Doraemon Dream Pocket** 🆕 | [DineshSolanki](https://github.com/DineshSolanki) | 1.0.0 | doraemon, pocket, custom |
+| <img src="https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/overlays/doraemon-dream-pocket/preview.png" width="80" alt="Doraemon Dream Pocket"> | **Doraemon Dream Pocket** | [DineshSolanki](https://github.com/DineshSolanki) | 1.0.0 | doraemon, pocket, custom |
 <!-- OVERLAY_GALLERY:END -->
 
-## Creating an Overlay
+---
 
-**📖 Read the full guide: [Creating Overlays](CREATING-OVERLAYS.md)** — everything you need to design, build, and submit an overlay.
+## 🚀 Creating & Contributing
 
-Quick version:
+Anyone can design and contribute overlays and themes! Everything is JSON-driven with zero C# code required.
 
-1. Fork this repository
-2. Copy an existing overlay folder (e.g. `overlays/example-dvd-case/`) as a starting point
-3. Edit `overlay.json` — see the [overlay schema](schemas/overlay-schema.json) for all fields
-4. Edit `manifest.json` — fill in metadata, list all assets, compute SHA256 hashes
-5. Create a `preview.png` (256x256 PNG) showing how the overlay looks
-6. Submit a Pull Request
+### 🎨 Creating a Theme
+**📖 Read the full guide: [Creating FoliCon Themes](CREATING-THEMES.md)**
 
-Before submitting, use your exact GitHub username as `author` in both JSON files and attach screenshots of the icon with and without the rating badge. Automated PR validation rejects ownership mismatches and obscene or NSFW text in overlay JSON.
+1. Fork this repository.
+2. Create a folder under `themes/<theme-id>/`.
+3. Add your `theme.json` ([Schema](schemas/theme-v1.json)) and an 800×140 `preview.png`.
+4. Optionally bundle a scenic 1080p `backdrop.jpg` and mode card artwork.
+5. Submit a Pull Request.
 
-## Validation Limits
+### 🖼️ Creating an Overlay
+**📖 Read the full guide: [Creating FoliCon Overlays](CREATING-OVERLAYS.md)**
 
-- **Image size**: max 2MB per image
-- **Package size**: max 5MB total per overlay
-- **Format**: PNG only
-- **Schema**: must pass `overlay-schema.json` validation
+1. Fork this repository.
+2. Create a folder under `overlays/<overlay-id>/`.
+3. Add your `overlay.json` ([Schema](schemas/overlay-schema.json)), `manifest.json`, and `preview.png`.
+4. Include any PNG frame/glass layers.
+5. Submit a Pull Request.
 
-## Manifest
+---
 
-Each overlay folder must contain a `manifest.json` with:
-- `id` — unique lowercase identifier with hyphens (matches folder name)
-- `displayName`, `author`, `description`
-- `overlayVersion` — semver string
-- `assets` — list of all files in the folder
-- `sha256` — per-file SHA256 hashes (hex-encoded, 64 chars)
-- `previewImage` — filename of the preview image
+## 🔗 Deep Link Installation
 
-See [manifest-schema.json](schemas/manifest-schema.json) for the full schema.
+FoliCon supports one-click install deep links:
 
-## Auto-generated Catalog
+- **Theme installation**: `folicon://theme/install?id=<theme-id>`
+- **Overlay installation**: `folicon://overlay/install?id=<overlay-id>`
 
-The `catalog.json` at the repository root is auto-generated by GitHub Actions on every push to `main` that changes files under `overlays/`. **Do not edit it manually.**
+---
 
-## License
+## 🛡️ Validation & Submission Limits
 
-By contributing, you agree that your overlay will be distributed under the same license as FoliCon.
+All Pull Requests run automated GitHub Actions validation:
+
+| Requirement | Overlays | Themes |
+|---|---|---|
+| **Max Image Size** | 2 MB per image | 2 MB per image |
+| **Max Package Size** | 5 MB total | 10 MB total (10,485,760 bytes) |
+| **Preview Size** | 256×256 PNG | 800×140 PNG |
+| **Schema Validation** | `schemas/overlay-schema.json` | `schemas/theme-v1.json` |
+| **Author Check** | Must match PR GitHub username | Must match PR GitHub username |
+| **Content Moderation** | Automated NSFW/profanity filter | Automated NSFW/profanity filter |
+
+---
+
+## 🔄 Auto-generated Catalogs
+
+- [`catalog.json`](catalog.json) (Root): Overlays catalog consumed by FoliCon's Overlay Manager.
+- [`themes/catalog.json`](themes/catalog.json): Themes catalog consumed by FoliCon's Theme Engine.
+
+Both catalogs, checksums, package bundles, and README galleries are regenerated automatically by GitHub Actions on every push to `main`. **Do not edit catalogs manually.**
+
+---
+
+## 📄 License
+
+By contributing, you agree that your overlays and themes will be distributed under the same open-source license as FoliCon.
