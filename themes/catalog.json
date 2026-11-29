@@ -18,7 +18,7 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/cinema-35mm/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/cinema-35mm/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/cinema-35mm/cinema-35mm.folicontheme",
-      "sha256": "a517937fb50086b97b78a8a2b19444da348b58e2cd2ff7b9f7ba55aae2c89049",
+      "sha256": "401c628da3e5c21dbd5d801dee3c874aa7205f66094e447bc1e100f7bf3f7e98",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -37,7 +37,7 @@
         "warning": "#F59E0B",
         "error": "#EF4444"
       },
-      "sizeBytes": 129671
+      "sizeBytes": 129206
     },
     {
       "id": "corporate",
@@ -55,7 +55,7 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/corporate/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/corporate/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/corporate/corporate.folicontheme",
-      "sha256": "285a3dcfba79dd4b7137533ccf67b3ede71668df1c7563de1fd2d7c927132e9e",
+      "sha256": "f8c9df8111f0b6a64cf9b4fde93103c9ac1a6dafdefa18c63ffe278683d4ba5a",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -74,7 +74,7 @@
         "warning": "#F59E0B",
         "error": "#EF4444"
       },
-      "sizeBytes": 1313
+      "sizeBytes": 1299
     },
     {
       "id": "crimson-noir",
@@ -92,7 +92,7 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/crimson-noir/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/crimson-noir/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/crimson-noir/crimson-noir.folicontheme",
-      "sha256": "f1917dc47aa2b6a14a1327b2e78c462c3a834b8e04d0091e0d954dee9765d30a",
+      "sha256": "906a63438abadc85dbcb1636972399a92d2611e7e3a050ac71d480efcd6636b6",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -111,7 +111,7 @@
         "warning": "#F59E0B",
         "error": "#EF4444"
       },
-      "sizeBytes": 113056
+      "sizeBytes": 112665
     },
     {
       "id": "love",
@@ -131,7 +131,7 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/love/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/love/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/love/love.folicontheme",
-      "sha256": "8ae8eefe48ce34d84b51aa63bd8e25ba96eed72add35ea70ec98b1ac2733c235",
+      "sha256": "2e6636db63fb86974853aabf0070a37fcad02c420d5b7c2a2b906b13494e42bd",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -150,7 +150,7 @@
         "warning": "#F59E0B",
         "error": "#EF4444"
       },
-      "sizeBytes": 8274880
+      "sizeBytes": 8275389
     },
     {
       "id": "mica-dark-obsidian",
@@ -168,7 +168,7 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/mica-dark-obsidian/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/mica-dark-obsidian/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/mica-dark-obsidian/mica-dark-obsidian.folicontheme",
-      "sha256": "90d159203bf4385b9b0aa35aa9040c202122028ccd05dbea1b58924af56ea619",
+      "sha256": "7e8ced28d352d25af8120f3c6201e1e5bba753b081c4bca726c0e0dfb19c0514",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -187,7 +187,7 @@
         "warning": "#F59E0B",
         "error": "#EF4444"
       },
-      "sizeBytes": 1241
+      "sizeBytes": 1225
     },
     {
       "id": "nordic-pine",
@@ -205,7 +205,7 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/nordic-pine/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/nordic-pine/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/nordic-pine/nordic-pine.folicontheme",
-      "sha256": "cc218111253d48d8669e9a1c1913f87d0b09a92a1cf24804baf0cb0f5c333969",
+      "sha256": "c455c1b9501ed2cd0d468b48086276166ea86996f3a2355e6039c2c689814958",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -224,7 +224,7 @@
         "warning": "#F59E0B",
         "error": "#EF4444"
       },
-      "sizeBytes": 121280
+      "sizeBytes": 120636
     },
     {
       "id": "tokyo-neon",
@@ -242,7 +242,7 @@
       "manifestUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/tokyo-neon/theme.json",
       "previewUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/tokyo-neon/preview.png",
       "downloadUrl": "https://raw.githubusercontent.com/DineshSolanki/FoliCon-Overlays/main/themes/tokyo-neon/tokyo-neon.folicontheme",
-      "sha256": "7a733bc8faded11d743cb4783c120ccd17d2bf5536f71ea9a40ff3512d8c45b8",
+      "sha256": "50447aab83236c459826227a15f46e5d5187f6f5b1f8160787c983f960e2a842",
       "downloads": 0,
       "rating": 5.0,
       "palette": {
@@ -261,7 +261,7 @@
         "warning": "#F59E0B",
         "error": "#EF4444"
       },
-      "sizeBytes": 123150
+      "sizeBytes": 122601
     }
   ]
 }
