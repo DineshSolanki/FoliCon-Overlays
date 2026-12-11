@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "connectors": [
+    {
+      "id": "open-library",
+      "displayName": "Open Library",
+      "mediaKinds": [
+        "book"
+      ],
+      "version": "1.1.0",
+      "minimumAppVersion": "5.4.1",
+      "packageUrl": "packages/open-library/1.1.0.json",
+      "sha256": "1f2ec1c20d7c8b1bd591389e10732fa2df8860a58866a3eda99c9d78ded1eaea"
+    }
+  ]
+}
