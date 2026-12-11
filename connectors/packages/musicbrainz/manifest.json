@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "minimumAppVersion": "5.4.1",
+  "author": "FoliCon Team",
+  "description": "Find albums and other music releases in MusicBrainz and use their covers from the Cover Art Archive."
+}

@@ -132,7 +132,7 @@
               },
               "pathPrefix": {
                 "type": "string",
-                "pattern": "^/[a-zA-Z0-9/._-]+/$"
+                "pattern": "^/(?:\\{digits\\}/)?[a-zA-Z0-9/._-]+/$"
               }
             },
             "required": [
@@ -658,9 +658,29 @@
               "type": "string",
               "pattern": "^https://[^/]+/.*\\{value\\}"
             },
+            "source": {
+              "type": "object",
+              "properties": {
+                "origin": { "type": "string", "pattern": "^https://[^/?#]+/?$" },
+                "path": { "type": "string", "pattern": "^/(?!/)(?:[^{}?#%\\\\]*/)?\\{id\\}(?:/[^{}?#%\\\\]*)?$" }
+              },
+              "required": ["origin", "path"],
+              "additionalProperties": false
+            },
+            "related": {
+              "type": "object",
+              "properties": {
+                "itemsPointer": { "$ref": "#/$defs/pointer" },
+                "idPointer": { "$ref": "#/$defs/pointer" },
+                "source": { "$ref": "#/$defs/mapping/properties/alternateArtwork/properties/source" }
+              },
+              "required": ["itemsPointer", "idPointer", "source"],
+              "additionalProperties": false
+            },
             "url": {
               "type": "object",
               "properties": {
+                "original": { "$ref": "#/$defs/pointer" },
                 "full": {
                   "type": "string",
                   "pattern": "^(?:/(?:[^~/\\u0000-\\u001f]|~[01])*)+$",
@@ -712,6 +732,7 @@
         "posterUrl": {
           "type": "object",
           "properties": {
+            "original": { "$ref": "#/$defs/pointer" },
             "thumbnail": {
               "type": "string",
               "pattern": "^(?:/(?:[^~/\\u0000-\\u001f]|~[01])*)+$",

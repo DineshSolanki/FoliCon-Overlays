@@ -10,6 +10,7 @@ Connectors teach FoliCon how to search a public metadata provider and turn its r
 | [Comic Vine](connectors/packages/comic-vine/1.0.0.json) | API-key binding, offset paging, Find options, title patterns, and issue variants |
 | [AniList](connectors/packages/anilist/1.0.0.json) | Read-only GraphQL, Anime and Manga routes, and YouTube trailers |
 | [MangaDex](connectors/packages/mangadex/1.0.0.json) | Relationship-based cover mapping and original-size artwork previews |
+| [MusicBrainz](connectors/packages/musicbrainz/1.0.0.json) | Music release groups, offset paging, and Cover Art Archive edition galleries |
 
 The [connector JSON schema](schemas/connector.schema.json) and this guide are the Store’s source of truth for connector authors. FoliCon also validates definitions in code at install and activation. Test with a FoliCon build that supports the fields in your package.
 
@@ -36,6 +37,7 @@ For REST lookups, put `{id}` in the relative lookup path. JSON Pointers such as 
 
 - API-key authentication supports query or header placement and an optional HTTPS credential portal. A header can declare a `valuePrefix` such as `Bearer `. FoliCon stores keys with Windows DPAPI, scopes them to the connector and approved API destination, and sends them only to that API. Changing the destination or credential binding requires a key for the new scope. `responseStatus` maps provider response codes, and `requestsPerHour` caps requests per operation.
 - Use `artworkRedirects` for CDN redirects to declared hosts and exact paths or path prefixes. A first hostname label can use `{digits}` for numbered CDN hosts. Artwork uses unauthenticated requests. A lookup can map `alternateArtwork` from an array of cover IDs or image URLs. Comic Vine maps entries from `associated_images`, which may include variant covers and related artwork.
+  External galleries can use alternateArtwork.source to read an image index from a declared artwork origin. MusicBrainz uses alternateArtwork.related to check up to three release editions when the release-group index has at most one image.
 - AniList declares a named `query FoliCon` with typed variables for search, paging, and lookup. Map a lookup’s `trailer.id` and `trailer.site` as JSON Pointers to show its YouTube trailer. MangaDex shows how to use a REST parameter such as `includes[]` and named `poster.values` to build an image URL from several response fields. **Preview Full Size** streams the URL from `poster.original`, or the `full` URL when the template is absent.
 
 ## Test locally in FoliCon
