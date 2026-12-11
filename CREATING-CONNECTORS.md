@@ -11,7 +11,7 @@ Connectors teach FoliCon how to search a public metadata provider and turn its r
 | [AniList](connectors/packages/anilist/1.0.0.json) | Read-only GraphQL, Anime and Manga routes, and YouTube trailers |
 | [MangaDex](connectors/packages/mangadex/1.0.0.json) | Relationship-based cover mapping and original-size artwork previews |
 
-Use the [connector JSON schema](schemas/connector.schema.json) in your editor. It is a snapshot of the FoliCon app schema. Use a FoliCon build that supports the fields in your package when testing.
+The [connector JSON schema](schemas/connector.schema.json) and this guide are the Store’s source of truth for connector authors. FoliCon also validates definitions in code at install and activation. Test with a FoliCon build that supports the fields in your package.
 
 ## Build the definition
 
@@ -22,6 +22,21 @@ Use the [connector JSON schema](schemas/connector.schema.json) in your editor. I
 5. Enable pagination if the API supports it. Declare the page or offset parameter and page size. Use `totalPointer` or `nextPagePointer` when the provider supplies the information. AniList shows how a named, read-only GraphQL query can use title, ID, and paging variables.
 
 For REST lookups, put `{id}` in the relative lookup path. JSON Pointers such as `/data/results` select fields, and numeric segments select array elements. A literal slash in a key uses `~1` and a literal tilde uses `~0`. Review the provider’s usage and attribution requirements before submitting.
+
+### Search, titles, and Find options
+
+- For REST search, bind a query value with `{"input":"title"}`. Use `{"literal":"..."}` for fixed values and `prefix` to prepend a value such as `name:` before encoding. A lookup mapping can strip an ID namespace with `idPrefix`, such as Open Library’s `/works/`. See its [search response](connectors/examples/open-library/search-response.json) and [work response](connectors/examples/open-library/work-response.json).
+- A paginated operation declares `pageParameter` for one-based pages or `offsetParameter` for zero-based offsets, along with `pageSizeParameter` and `pageSize`. These values are bound by FoliCon. Leave them out of `query`. The app requests later pages as the user scrolls.
+- `mapping.titleFallbacks` accepts up to four JSON Pointers. A fallback can point to a localized title object, in which case FoliCon uses its first nonblank title.
+- `titlePatterns` runs ordered, case-insensitive regular expressions over the complete input. Each pattern must capture `title`. Capture a four-digit `year` and set `matchTitleYear` to match the mapped year. An `issue` capture keeps the full query and helps rank numbered issues. The non-backtracking engine excludes lookarounds and backreferences. Use up to eight patterns of 256 characters each. Unmatched titles and titles over 512 characters pass through.
+- Use `findOptions` to group operations under a media type. Declare the operation’s `kind` in `mediaKinds`, then add `mediaType`, `kind`, and `displayName` to the Find entry. One entry per media type may set `isDefault`. The optional `description` appears under the picker. `translations` can override the name or description by language tag. FoliCon tries the current culture, its parent culture, then the base text.
+- Comic Vine’s **Publisher & series** option uses `kind` for publishers and `seriesKind` for series covers from the same provider. Both mappings use the same publisher ID. `skipTitleKinds` checks other title patterns before processing an immediate child as a series.
+
+### Credentials, artwork, and trailers
+
+- API-key authentication supports query or header placement and an optional HTTPS credential portal. A header can declare a `valuePrefix` such as `Bearer `. FoliCon stores keys with Windows DPAPI, scopes them to the connector and approved API destination, and sends them only to that API. Changing the destination or credential binding requires a key for the new scope. `responseStatus` maps provider response codes, and `requestsPerHour` caps requests per operation.
+- Use `artworkRedirects` for CDN redirects to declared hosts and exact paths or path prefixes. A first hostname label can use `{digits}` for numbered CDN hosts. Artwork uses unauthenticated requests. A lookup can map `alternateArtwork` from an array of cover IDs or image URLs. Comic Vine maps entries from `associated_images`, which may include variant covers and related artwork.
+- AniList declares a named `query FoliCon` with typed variables for search, paging, and lookup. Map a lookup’s `trailer.id` and `trailer.site` as JSON Pointers to show its YouTube trailer. MangaDex shows how to use a REST parameter such as `includes[]` and named `poster.values` to build an image URL from several response fields. **Preview Full Size** streams the URL from `poster.original`, or the `full` URL when the template is absent.
 
 ## Test locally in FoliCon
 
@@ -58,6 +73,6 @@ The Store reads one catalog from `main`. After a connector change merges, GitHub
 
 For an update, add a new versioned file and set that version in `manifest.json`. A published file keeps its original bytes because its URL and checksum identify it. Keep the connector ID and saved provider item IDs stable. To list an earlier package in the Store, set the manifest back to its existing version. An already-installed newer version can use FoliCon’s **Roll Back** control if the previous version is available locally.
 
-Use `folicon://connector/install?id=<connector-id>` for an install link after the package appears in the Store. Check the link with a compatible FoliCon build.
+Use `folicon://connector/install?id=<connector-id>` after the package appears in the Store. Check the link with a compatible FoliCon build. FoliCon requests approval on first installation and when an update changes the approved network destinations or credential scope. In-progress workflows keep the connector version they started with. Uninstalling preserves saved folder references and credentials.
 
-When the app schema gains connector fields, refresh [the Store schema](schemas/connector.schema.json) from the matching FoliCon source and record the app version in the connector’s `manifest.json`.
+When FoliCon adds connector fields, update [the Store schema](schemas/connector.schema.json) and this guide alongside the app validator. Declare the first compatible app version in a connector’s `manifest.json` when the package uses those fields.
