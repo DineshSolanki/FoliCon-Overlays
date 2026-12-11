@@ -2,13 +2,14 @@
 
 - [ ] **Overlay** (in `overlays/<overlay-id>/`)
 - [ ] **Theme** (in `themes/<theme-id>/`)
+- [ ] **Connector** (in `connectors/packages/<connector-id>/<version>.json`)
 
 ---
 
 ## Author Checklist
 
 - [ ] Folder name matches the `id` field in the manifest / JSON file.
-- [ ] `author` in JSON files matches my GitHub username.
+- [ ] For themes and overlays, the `author` in JSON files matches my GitHub username.
 - [ ] This is my own original creation, or I am the repository owner updating an existing entry.
 - [ ] All assets and text contain no obscene, offensive, or NSFW content.
 - [ ] I tested the creation locally in FoliCon before submitting.
@@ -26,6 +27,13 @@
 
 ---
 
+### For Connectors
+
+- [ ] Added or updated the connector’s `manifest.json` and ran `python scripts/validate-connectors.py`.
+- [ ] Added a link to the provider API documentation and checked its usage and attribution requirements.
+- [ ] Declared public HTTPS origins and kept credentials out of the package.
+- [ ] Verified search, cover selection, and saved-ID lookup on a compatible FoliCon build.
+
 ## Screenshots / Previews
 
 Please attach screenshots showing the overlay or theme in action:
@@ -37,4 +45,4 @@ Please attach screenshots showing the overlay or theme in action:
 
 ## Description
 
-Describe the visual aesthetic, inspiration, and notable design choices.
+For a theme or overlay, describe the design choices. For a connector, include the FoliCon build, media kinds, and test cases.

@@ -1,8 +1,8 @@
-# FoliCon Overlays & Themes
+# FoliCon Store
 
 Official community catalog for [FoliCon](https://github.com/DineshSolanki/FoliCon) — the ultimate media folder icon generator for Windows.
 
-This repository powers FoliCon's in-app **Overlay Store** and **Theme Store**, allowing users to browse, preview, and install community creations with a single click.
+This repository powers the **Overlays**, **Themes**, and **Connectors** tabs in the FoliCon Store. Browse and install community packages in the app.
 
 ---
 
@@ -38,7 +38,7 @@ Custom poster icon frames, mockup jewel cases, rating badges, and layer composit
 
 ## 🚀 Creating & Contributing
 
-Anyone can design and contribute overlays and themes! Everything is JSON-driven with zero C# code required.
+Contribute an overlay, theme, or connector using JSON. Connectors add searchable media providers and cover art to Poster mode.
 
 ### 🎨 Creating a Theme
 **📖 Read the full guide: [Creating FoliCon Themes](CREATING-THEMES.md)**
@@ -60,12 +60,19 @@ Anyone can design and contribute overlays and themes! Everything is JSON-driven 
 
 ---
 
+### Creating a Connector
+
+Read the [connector authoring guide](CREATING-CONNECTORS.md) and browse the [published connectors](connectors/catalog.json). Start with an existing package and test your definition in FoliCon. Submit the versioned JSON package and its `manifest.json` together.
+
+---
+
 ## 🔗 Deep Link Installation
 
 FoliCon supports one-click install deep links:
 
 - **Theme installation**: `folicon://theme/install?id=<theme-id>`
 - **Overlay installation**: `folicon://overlay/install?id=<overlay-id>`
+- **Connector installation**: `folicon://connector/install?id=<connector-id>`
 
 ---
 
@@ -84,15 +91,23 @@ All Pull Requests run automated GitHub Actions validation:
 
 ---
 
-## 🔄 Auto-generated Catalogs
+Connector pull requests run a separate check for the [connector schema](schemas/connector.schema.json), package size, manifest compatibility fields, author credits, and changes to existing published versions. Use [the local validator](CREATING-CONNECTORS.md#submit-a-package) before opening a PR.
+
+---
+
+## Catalogs
 
 - [`catalog.json`](catalog.json) (Root): Overlays catalog consumed by FoliCon's Overlay Manager.
 - [`themes/catalog.json`](themes/catalog.json): Themes catalog consumed by FoliCon's Theme Engine.
 
-Both catalogs, checksums, package bundles, and README galleries are regenerated automatically by GitHub Actions on every push to `main`. **Do not edit catalogs manually.**
+GitHub Actions regenerates the overlay and theme catalogs and README galleries when those packages change on `main`.
+
+- [Connector catalog](connectors/catalog.json) lists the active packages, minimum FoliCon versions, author credits, and descriptions shown in the Store.
+
+GitHub Actions generates the connector catalog after a change reaches `main`. Each package’s `manifest.json` selects the active version and supplies the author and description. The catalog records the SHA-256 digest of the selected package. Submit changes to the source package and manifest.
 
 ---
 
 ## 📄 License
 
-By contributing, you agree that your overlays and themes will be distributed under the same open-source license as FoliCon.
+By contributing, you agree that your overlays, themes, and connector definitions will be distributed under the same open-source license as FoliCon.

@@ -1,0 +1,41 @@
+name: Validate connectors
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'connectors/**'
+      - 'schemas/connector.schema.json'
+      - 'scripts/validate-connectors.py'
+      - '.github/workflows/validate-connectors.yml'
+      - 'CREATING-CONNECTORS.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install schema validator
+        run: python -m pip install jsonschema==4.25.1
+
+      - name: Validate connector packages and catalog
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$BASE_SHA" ]; then
+            python scripts/validate-connectors.py --base-ref "$BASE_SHA"
+          else
+            python scripts/validate-connectors.py
+          fi

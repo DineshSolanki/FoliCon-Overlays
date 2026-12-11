@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "minimumAppVersion": "5.4.1",
+  "author": "FoliCon Team",
+  "description": "Find books in Open Library and use their covers as folder artwork."
+}

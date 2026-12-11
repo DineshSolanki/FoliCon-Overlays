@@ -4,6 +4,8 @@
     {
       "id": "anilist",
       "displayName": "AniList",
+      "author": "FoliCon Team",
+      "description": "Find anime and manga on AniList, with covers and anime trailers.",
       "mediaKinds": [
         "anime",
         "manga"
@@ -16,6 +18,8 @@
     {
       "id": "comic-vine",
       "displayName": "Comic Vine",
+      "author": "FoliCon Team",
+      "description": "Find comic issues, volumes, and publisher artwork in Comic Vine.",
       "mediaKinds": [
         "comic",
         "comic-volume",
@@ -29,6 +33,8 @@
     {
       "id": "mangadex",
       "displayName": "MangaDex",
+      "author": "FoliCon Team",
+      "description": "Find manga on MangaDex, with cover artwork and original-size previews.",
       "mediaKinds": [
         "manga"
       ],
@@ -40,6 +46,8 @@
     {
       "id": "open-library",
       "displayName": "Open Library",
+      "author": "FoliCon Team",
+      "description": "Find books in Open Library and use their covers as folder artwork.",
       "mediaKinds": [
         "book"
       ],

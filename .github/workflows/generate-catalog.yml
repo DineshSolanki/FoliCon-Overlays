@@ -6,17 +6,40 @@ on:
     paths:
       - 'overlays/**'
       - 'themes/**'
+      - 'connectors/packages/**'
+      - 'schemas/connector.schema.json'
+      - 'scripts/validate-connectors.py'
+      - '.github/workflows/generate-catalog.yml'
   workflow_dispatch:
+
+concurrency:
+  group: store-catalog-generation
+  cancel-in-progress: false
 
 jobs:
   generate-catalog:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check whether visual catalogs need regeneration
+        id: visuals
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          last_catalog=$(git log -1 --format=%H -- catalog.json themes/catalog.json)
+          if [ "$EVENT_NAME" = workflow_dispatch ] || [ -z "$last_catalog" ] || ! git diff --quiet "$last_catalog" HEAD -- overlays/ themes/; then
+            echo "generate=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Generate Catalogs (Overlays and Themes)
+        if: steps.visuals.outputs.generate == 'true'
         run: |
           echo "Generating catalogs from overlay and theme manifests..."
           python3 - <<'PYEOF'
@@ -240,10 +263,19 @@ jobs:
           print("Successfully updated README overlay and theme galleries")
           PYEOF
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate connector catalog
+        run: |
+          python -m pip install jsonschema==4.25.1
+          python scripts/validate-connectors.py --write
+
       - name: Commit catalog, packages, and gallery updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add catalog.json overlays/*/manifest.json themes/catalog.json themes/*/*.folicontheme themes/*/theme.json README.md
+          git add catalog.json overlays/*/manifest.json themes/catalog.json themes/*/*.folicontheme themes/*/theme.json README.md connectors/catalog.json
           git diff --staged --quiet || git commit -m "chore: update catalogs, theme packages, and galleries [skip ci]"
           git push
