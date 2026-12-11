@@ -1,15 +1,25 @@
 {
-    "schemaVersion":  1,
-    "connectors":  [
-                       {
-                           "id":  "comic-vine",
-                           "author":  "FoliCon Team",
-                           "description":  "Find comic issues, volumes, and publisher artwork in Comic Vine."
-                       },
-                       {
-                           "id":  "open-library",
-                           "author":  "FoliCon Team",
-                           "description":  "Find books in Open Library and use their covers as folder artwork."
-                       }
-                   ]
+  "schemaVersion": 1,
+  "connectors": [
+    {
+      "id": "anilist",
+      "author": "FoliCon Team",
+      "description": "Find anime and manga on AniList, with covers and anime trailers."
+    },
+    {
+      "id": "comic-vine",
+      "author": "FoliCon Team",
+      "description": "Find comic issues, volumes, and publisher artwork in Comic Vine."
+    },
+    {
+      "id": "mangadex",
+      "author": "FoliCon Team",
+      "description": "Find manga on MangaDex, with cover artwork and original-size previews."
+    },
+    {
+      "id": "open-library",
+      "author": "FoliCon Team",
+      "description": "Find books in Open Library and use their covers as folder artwork."
+    }
+  ]
 }

@@ -2,15 +2,16 @@
   "schemaVersion": 1,
   "connectors": [
     {
-      "id": "open-library",
-      "displayName": "Open Library",
+      "id": "anilist",
+      "displayName": "AniList",
       "mediaKinds": [
-        "book"
+        "anime",
+        "manga"
       ],
-      "version": "1.0.1",
-      "minimumAppVersion": "5.4.0",
-      "packageUrl": "packages/open-library/1.0.1.json",
-      "sha256": "5fb23934a191ea461a9622025f5cb8e2397ca5655f41a59207e499f5ebcab47d"
+      "version": "1.0.0",
+      "minimumAppVersion": "5.4.2",
+      "packageUrl": "packages/anilist/1.0.0.json",
+      "sha256": "b60d88f56f7cc1ac30d45ddf34085cccee083b48a04c96a7d321ee306d6072db"
     },
     {
       "id": "comic-vine",
@@ -20,10 +21,32 @@
         "comic-volume",
         "comic-publisher"
       ],
-      "version": "1.8.0",
-      "minimumAppVersion": "5.4.0",
-      "packageUrl": "packages/comic-vine/1.8.0.json",
-      "sha256": "b2580e0003e51fb6aae11b6149db9f891580c63707280e9f7a53d7411880e14e"
+      "version": "1.0.0",
+      "minimumAppVersion": "5.4.2",
+      "packageUrl": "packages/comic-vine/1.0.0.json",
+      "sha256": "ba2cf8128f0230bdb2a38fb01d2810ab8048816b05dc942804be5b1ef8b75498"
+    },
+    {
+      "id": "mangadex",
+      "displayName": "MangaDex",
+      "mediaKinds": [
+        "manga"
+      ],
+      "version": "1.0.0",
+      "minimumAppVersion": "5.4.2",
+      "packageUrl": "packages/mangadex/1.0.0.json",
+      "sha256": "2610c3ca2f588ae1e3cc2f660d9890fa72586de58814f053cccc09dbe410fc19"
+    },
+    {
+      "id": "open-library",
+      "displayName": "Open Library",
+      "mediaKinds": [
+        "book"
+      ],
+      "version": "1.0.0",
+      "minimumAppVersion": "5.4.1",
+      "packageUrl": "packages/open-library/1.0.0.json",
+      "sha256": "5277698f8bffa1a55f29e9ed1d6dcd1add72dd70539f3883a1762934176b3c6c"
     }
   ]
 }

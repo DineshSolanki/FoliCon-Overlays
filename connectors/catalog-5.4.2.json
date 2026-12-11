@@ -1,18 +1,4 @@
 {
   "schemaVersion": 1,
-  "connectors": [
-    {
-      "id": "comic-vine",
-      "displayName": "Comic Vine",
-      "mediaKinds": [
-        "comic",
-        "comic-volume",
-        "comic-publisher"
-      ],
-      "version": "1.9.0",
-      "minimumAppVersion": "5.4.2",
-      "packageUrl": "packages/comic-vine/1.9.0.json",
-      "sha256": "851da4d05b51e0d0ad58ef03dd9ed4618855d4f0907fc8e08f6e7ec70db3aba7"
-    }
-  ]
+  "connectors": []
 }
