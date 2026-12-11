@@ -44,6 +44,19 @@
       "sha256": "2610c3ca2f588ae1e3cc2f660d9890fa72586de58814f053cccc09dbe410fc19"
     },
     {
+      "id": "musicbrainz",
+      "displayName": "MusicBrainz",
+      "author": "FoliCon Team",
+      "description": "Find albums and other music releases in MusicBrainz and use their covers from the Cover Art Archive.",
+      "mediaKinds": [
+        "music"
+      ],
+      "version": "1.0.0",
+      "minimumAppVersion": "5.4.1",
+      "packageUrl": "packages/musicbrainz/1.0.0.json",
+      "sha256": "19fe8aea7ed76fec1016ae4afa83e9ef0e58790f74248010e37a67d53a81fbe5"
+    },
+    {
       "id": "open-library",
       "displayName": "Open Library",
       "author": "FoliCon Team",
