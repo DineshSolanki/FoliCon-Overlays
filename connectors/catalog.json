@@ -9,7 +9,7 @@
         "manga"
       ],
       "version": "1.0.0",
-      "minimumAppVersion": "5.4.2",
+      "minimumAppVersion": "5.4.1",
       "packageUrl": "packages/anilist/1.0.0.json",
       "sha256": "b60d88f56f7cc1ac30d45ddf34085cccee083b48a04c96a7d321ee306d6072db"
     },
@@ -22,7 +22,7 @@
         "comic-publisher"
       ],
       "version": "1.0.0",
-      "minimumAppVersion": "5.4.2",
+      "minimumAppVersion": "5.4.1",
       "packageUrl": "packages/comic-vine/1.0.0.json",
       "sha256": "ba2cf8128f0230bdb2a38fb01d2810ab8048816b05dc942804be5b1ef8b75498"
     },
@@ -33,7 +33,7 @@
         "manga"
       ],
       "version": "1.0.0",
-      "minimumAppVersion": "5.4.2",
+      "minimumAppVersion": "5.4.1",
       "packageUrl": "packages/mangadex/1.0.0.json",
       "sha256": "2610c3ca2f588ae1e3cc2f660d9890fa72586de58814f053cccc09dbe410fc19"
     },
