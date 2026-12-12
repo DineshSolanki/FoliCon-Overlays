@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "minimumAppVersion": "5.4.1",
+  "minimumAppVersion": "5.5.0",
   "author": "FoliCon Team",
   "description": "Find manga on MangaDex, with cover artwork and original-size previews."
 }

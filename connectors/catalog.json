@@ -11,7 +11,7 @@
         "manga"
       ],
       "version": "1.0.0",
-      "minimumAppVersion": "5.4.1",
+      "minimumAppVersion": "5.5.0",
       "packageUrl": "packages/anilist/1.0.0.json",
       "sha256": "b60d88f56f7cc1ac30d45ddf34085cccee083b48a04c96a7d321ee306d6072db"
     },
@@ -26,7 +26,7 @@
         "comic-publisher"
       ],
       "version": "1.0.0",
-      "minimumAppVersion": "5.4.1",
+      "minimumAppVersion": "5.5.0",
       "packageUrl": "packages/comic-vine/1.0.0.json",
       "sha256": "ba2cf8128f0230bdb2a38fb01d2810ab8048816b05dc942804be5b1ef8b75498"
     },
@@ -39,7 +39,7 @@
         "manga"
       ],
       "version": "1.0.0",
-      "minimumAppVersion": "5.4.1",
+      "minimumAppVersion": "5.5.0",
       "packageUrl": "packages/mangadex/1.0.0.json",
       "sha256": "2610c3ca2f588ae1e3cc2f660d9890fa72586de58814f053cccc09dbe410fc19"
     },
@@ -52,7 +52,7 @@
         "music"
       ],
       "version": "1.0.0",
-      "minimumAppVersion": "5.4.1",
+      "minimumAppVersion": "5.5.0",
       "packageUrl": "packages/musicbrainz/1.0.0.json",
       "sha256": "19fe8aea7ed76fec1016ae4afa83e9ef0e58790f74248010e37a67d53a81fbe5"
     },
@@ -65,7 +65,7 @@
         "book"
       ],
       "version": "1.0.0",
-      "minimumAppVersion": "5.4.1",
+      "minimumAppVersion": "5.5.0",
       "packageUrl": "packages/open-library/1.0.0.json",
       "sha256": "5277698f8bffa1a55f29e9ed1d6dcd1add72dd70539f3883a1762934176b3c6c"
     }
