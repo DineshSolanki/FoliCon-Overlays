@@ -111,3 +111,7 @@ GitHub Actions generates the connector catalog after a change reaches `main`. Ea
 ## 📄 License
 
 By contributing, you agree that your overlays, themes, and connector definitions will be distributed under the same open-source license as FoliCon.
+
+## Icon Packs
+
+Install complete folder icons from the FoliCon Store. See [Creating Icon Packs](CREATING-ICON-PACKS.md) to contribute a pack.

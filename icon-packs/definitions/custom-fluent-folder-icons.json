@@ -1,0 +1,15 @@
+{
+  "id": "custom-fluent-folder-icons",
+  "name": "Custom Fluent Folder Icons",
+  "author": "Nielson3, based on Fluent Icon Theme by vinceliuice",
+  "description": "Fluent-style folder icons for media, apps, and everyday folders.",
+  "license": "GPL-3.0-only",
+  "source": {
+    "repository": "Nielson3/custom-fluent-folder-icons",
+    "branch": "main",
+    "directory": "icons",
+    "filenamePrefix": "custom-folder-",
+    "licenseFile": "LICENSE",
+    "creditsFile": "README.md"
+  }
+}

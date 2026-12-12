@@ -1,0 +1,697 @@
+{
+  "schemaVersion": 1,
+  "iconPacks": [
+    {
+      "id": "custom-fluent-folder-icons",
+      "name": "Custom Fluent Folder Icons",
+      "author": "Nielson3, based on Fluent Icon Theme by vinceliuice",
+      "description": "Fluent-style folder icons for media, apps, and everyday folders.",
+      "license": "GPL-3.0-only",
+      "source": {
+        "repository": "Nielson3/custom-fluent-folder-icons",
+        "branch": "main",
+        "directory": "icons",
+        "filenamePrefix": "custom-folder-",
+        "licenseFile": "LICENSE",
+        "creditsFile": "README.md"
+      }
+    }
+  ],
+  "index": [
+    {
+      "pack": {
+        "id": "custom-fluent-folder-icons",
+        "name": "Custom Fluent Folder Icons",
+        "author": "Nielson3, based on Fluent Icon Theme by vinceliuice",
+        "description": "Fluent-style folder icons for media, apps, and everyday folders.",
+        "license": "GPL-3.0-only",
+        "source": {
+          "repository": "Nielson3/custom-fluent-folder-icons",
+          "branch": "main",
+          "directory": "icons",
+          "filenamePrefix": "custom-folder-",
+          "licenseFile": "LICENSE",
+          "creditsFile": "README.md"
+        }
+      },
+      "revision": "0452f73fc3a98d15603afb0f45bb9df58214598a",
+      "icons": [
+        {
+          "id": "android",
+          "name": "Android",
+          "path": "icons/custom-folder-android.svg"
+        },
+        {
+          "id": "appimage",
+          "name": "Appimage",
+          "path": "icons/custom-folder-appimage.svg"
+        },
+        {
+          "id": "art",
+          "name": "Art",
+          "path": "icons/custom-folder-art.svg"
+        },
+        {
+          "id": "artcraft",
+          "name": "Artcraft",
+          "path": "icons/custom-folder-artcraft.svg"
+        },
+        {
+          "id": "assassins-creed",
+          "name": "Assassins Creed",
+          "path": "icons/custom-folder-Assassins_Creed.svg"
+        },
+        {
+          "id": "audiobooks",
+          "name": "Audiobooks",
+          "path": "icons/custom-folder-audiobooks.svg"
+        },
+        {
+          "id": "balatro",
+          "name": "Balatro",
+          "path": "icons/custom-folder-balatro.svg"
+        },
+        {
+          "id": "blender",
+          "name": "Blender",
+          "path": "icons/custom-folder-blender.svg"
+        },
+        {
+          "id": "books",
+          "name": "Books",
+          "path": "icons/custom-folder-books.svg"
+        },
+        {
+          "id": "brushes",
+          "name": "Brushes",
+          "path": "icons/custom-folder-brushes.svg"
+        },
+        {
+          "id": "calibre",
+          "name": "Calibre",
+          "path": "icons/custom-folder-calibre.svg"
+        },
+        {
+          "id": "camouflage",
+          "name": "Camouflage",
+          "path": "icons/custom-folder-camouflage.svg"
+        },
+        {
+          "id": "chess",
+          "name": "Chess",
+          "path": "icons/custom-folder-chess.svg"
+        },
+        {
+          "id": "chronicler",
+          "name": "Chronicler",
+          "path": "icons/custom-folder-chronicler.svg"
+        },
+        {
+          "id": "coding",
+          "name": "Coding",
+          "path": "icons/custom-folder-coding.svg"
+        },
+        {
+          "id": "color-aurora",
+          "name": "Color Aurora",
+          "path": "icons/custom-folder-color-aurora.svg"
+        },
+        {
+          "id": "color-cyan",
+          "name": "Color Cyan",
+          "path": "icons/custom-folder-color-cyan.svg"
+        },
+        {
+          "id": "color-frost",
+          "name": "Color Frost",
+          "path": "icons/custom-folder-color-frost.svg"
+        },
+        {
+          "id": "color-grass",
+          "name": "Color Grass",
+          "path": "icons/custom-folder-color-grass.svg"
+        },
+        {
+          "id": "color-lemon",
+          "name": "Color Lemon",
+          "path": "icons/custom-folder-color-lemon.svg"
+        },
+        {
+          "id": "color-magenta",
+          "name": "Color Magenta",
+          "path": "icons/custom-folder-color-magenta.svg"
+        },
+        {
+          "id": "color-sand",
+          "name": "Color Sand",
+          "path": "icons/custom-folder-color-sand.svg"
+        },
+        {
+          "id": "color-solarized",
+          "name": "Color Solarized",
+          "path": "icons/custom-folder-color-solarized.svg"
+        },
+        {
+          "id": "color-teal",
+          "name": "Color Teal",
+          "path": "icons/custom-folder-color-teal.svg"
+        },
+        {
+          "id": "color-wine",
+          "name": "Color Wine",
+          "path": "icons/custom-folder-color-wine.svg"
+        },
+        {
+          "id": "color-yellow",
+          "name": "Color Yellow",
+          "path": "icons/custom-folder-color-yellow.svg"
+        },
+        {
+          "id": "comic",
+          "name": "Comic",
+          "path": "icons/custom-folder-comic.svg"
+        },
+        {
+          "id": "documents",
+          "name": "Documents",
+          "path": "icons/custom-folder-documents.svg"
+        },
+        {
+          "id": "dolphin-emu",
+          "name": "Dolphin Emu",
+          "path": "icons/custom-folder-dolphin-emu.svg"
+        },
+        {
+          "id": "downloads",
+          "name": "Downloads",
+          "path": "icons/custom-folder-downloads.svg"
+        },
+        {
+          "id": "dripping-ink",
+          "name": "Dripping Ink",
+          "path": "icons/custom-folder-dripping-ink.svg"
+        },
+        {
+          "id": "dropbox",
+          "name": "Dropbox",
+          "path": "icons/custom-folder-dropbox.svg"
+        },
+        {
+          "id": "emulation",
+          "name": "Emulation",
+          "path": "icons/custom-folder-emulation.svg"
+        },
+        {
+          "id": "flatpak",
+          "name": "Flatpak",
+          "path": "icons/custom-folder-flatpak.svg"
+        },
+        {
+          "id": "fonts",
+          "name": "Fonts",
+          "path": "icons/custom-folder-fonts.svg"
+        },
+        {
+          "id": "freecad",
+          "name": "Freecad",
+          "path": "icons/custom-folder-freecad.svg"
+        },
+        {
+          "id": "frutiger-aero",
+          "name": "Frutiger Aero",
+          "path": "icons/custom-folder-frutiger-aero.svg"
+        },
+        {
+          "id": "games",
+          "name": "Games",
+          "path": "icons/custom-folder-games.svg"
+        },
+        {
+          "id": "gimp",
+          "name": "Gimp",
+          "path": "icons/custom-folder-gimp.svg"
+        },
+        {
+          "id": "github",
+          "name": "Github",
+          "path": "icons/custom-folder-github.svg"
+        },
+        {
+          "id": "glass",
+          "name": "Glass",
+          "path": "icons/custom-folder-glass.svg"
+        },
+        {
+          "id": "goboard",
+          "name": "Goboard",
+          "path": "icons/custom-folder-goboard.svg"
+        },
+        {
+          "id": "godot",
+          "name": "Godot",
+          "path": "icons/custom-folder-godot.svg"
+        },
+        {
+          "id": "google-drive",
+          "name": "Google Drive",
+          "path": "icons/custom-folder-google-drive.svg"
+        },
+        {
+          "id": "gta",
+          "name": "GTA",
+          "path": "icons/custom-folder-GTA.svg"
+        },
+        {
+          "id": "hakuneko",
+          "name": "Hakuneko",
+          "path": "icons/custom-folder-hakuneko.svg"
+        },
+        {
+          "id": "hitomezashi",
+          "name": "Hitomezashi",
+          "path": "icons/custom-folder-hitomezashi.svg"
+        },
+        {
+          "id": "ios",
+          "name": "I OS",
+          "path": "icons/custom-folder-iOS.svg"
+        },
+        {
+          "id": "illusion",
+          "name": "Illusion",
+          "path": "icons/custom-folder-illusion.svg"
+        },
+        {
+          "id": "inkscape",
+          "name": "Inkscape",
+          "path": "icons/custom-folder-inkscape.svg"
+        },
+        {
+          "id": "instagram",
+          "name": "Instagram",
+          "path": "icons/custom-folder-instagram.svg"
+        },
+        {
+          "id": "internet-archive",
+          "name": "Internet Archive",
+          "path": "icons/custom-folder-internet-archive.svg"
+        },
+        {
+          "id": "jdownloader",
+          "name": "Jdownloader",
+          "path": "icons/custom-folder-jdownloader.svg"
+        },
+        {
+          "id": "jellyfin",
+          "name": "Jellyfin",
+          "path": "icons/custom-folder-jellyfin.svg"
+        },
+        {
+          "id": "joplin",
+          "name": "Joplin",
+          "path": "icons/custom-folder-joplin.svg"
+        },
+        {
+          "id": "kicad",
+          "name": "Ki Cad",
+          "path": "icons/custom-folder-kiCad.svg"
+        },
+        {
+          "id": "lego",
+          "name": "Lego",
+          "path": "icons/custom-folder-lego.svg"
+        },
+        {
+          "id": "linux-arch",
+          "name": "Linux Arch",
+          "path": "icons/custom-folder-linux-arch.svg"
+        },
+        {
+          "id": "linux-debian",
+          "name": "Linux Debian",
+          "path": "icons/custom-folder-linux-debian.svg"
+        },
+        {
+          "id": "linux-elementary",
+          "name": "Linux Elementary",
+          "path": "icons/custom-folder-linux-elementary.svg"
+        },
+        {
+          "id": "linux-fedora",
+          "name": "Linux Fedora",
+          "path": "icons/custom-folder-linux-fedora.svg"
+        },
+        {
+          "id": "linux-manjaro",
+          "name": "Linux Manjaro",
+          "path": "icons/custom-folder-linux-manjaro.svg"
+        },
+        {
+          "id": "linux-mint",
+          "name": "Linux Mint",
+          "path": "icons/custom-folder-linux-mint.svg"
+        },
+        {
+          "id": "linux-nixos",
+          "name": "Linux Nix OS",
+          "path": "icons/custom-folder-linux-nixOS.svg"
+        },
+        {
+          "id": "linux-opensuse",
+          "name": "Linux Open SUSE",
+          "path": "icons/custom-folder-linux-openSUSE.svg"
+        },
+        {
+          "id": "linux-popos",
+          "name": "Linux Pop OS",
+          "path": "icons/custom-folder-linux-popOS.svg"
+        },
+        {
+          "id": "linux-ubuntu",
+          "name": "Linux Ubuntu",
+          "path": "icons/custom-folder-linux-ubuntu.svg"
+        },
+        {
+          "id": "linux-zorin",
+          "name": "Linux Zorin",
+          "path": "icons/custom-folder-linux-zorin.svg"
+        },
+        {
+          "id": "locked",
+          "name": "Locked",
+          "path": "icons/custom-folder-locked.svg"
+        },
+        {
+          "id": "logseq",
+          "name": "Logseq",
+          "path": "icons/custom-folder-logseq.svg"
+        },
+        {
+          "id": "mgba",
+          "name": "M GBA",
+          "path": "icons/custom-folder-mGBA.svg"
+        },
+        {
+          "id": "macos",
+          "name": "Mac OS",
+          "path": "icons/custom-folder-macOS.svg"
+        },
+        {
+          "id": "magicthegathering",
+          "name": "Magic The Gathering",
+          "path": "icons/custom-folder-MagicTheGathering.svg"
+        },
+        {
+          "id": "manga",
+          "name": "Manga",
+          "path": "icons/custom-folder-manga.svg"
+        },
+        {
+          "id": "melonds",
+          "name": "Melon DS",
+          "path": "icons/custom-folder-melonDS.svg"
+        },
+        {
+          "id": "minecraft",
+          "name": "Minecraft",
+          "path": "icons/custom-folder-minecraft.svg"
+        },
+        {
+          "id": "mondrian",
+          "name": "Mondrian",
+          "path": "icons/custom-folder-mondrian.svg"
+        },
+        {
+          "id": "movies",
+          "name": "Movies",
+          "path": "icons/custom-folder-movies.svg"
+        },
+        {
+          "id": "musescore",
+          "name": "Musescore",
+          "path": "icons/custom-folder-musescore.svg"
+        },
+        {
+          "id": "music",
+          "name": "Music",
+          "path": "icons/custom-folder-music.svg"
+        },
+        {
+          "id": "musicbee",
+          "name": "Musicbee",
+          "path": "icons/custom-folder-musicbee.svg"
+        },
+        {
+          "id": "navidrome",
+          "name": "Navidrome",
+          "path": "icons/custom-folder-navidrome.svg"
+        },
+        {
+          "id": "neo",
+          "name": "NEO",
+          "path": "icons/custom-folder-NEO.svg"
+        },
+        {
+          "id": "notes",
+          "name": "Notes",
+          "path": "icons/custom-folder-notes.svg"
+        },
+        {
+          "id": "obs-studio",
+          "name": "Obs Studio",
+          "path": "icons/custom-folder-obs-studio.svg"
+        },
+        {
+          "id": "obsidian",
+          "name": "Obsidian",
+          "path": "icons/custom-folder-obsidian.svg"
+        },
+        {
+          "id": "obsidian-exports",
+          "name": "Obsidian Exports",
+          "path": "icons/custom-folder-obsidian-exports.svg"
+        },
+        {
+          "id": "obsidian-imports",
+          "name": "Obsidian Imports",
+          "path": "icons/custom-folder-obsidian-imports.svg"
+        },
+        {
+          "id": "obsidian-webclipper",
+          "name": "Obsidian Webclipper",
+          "path": "icons/custom-folder-obsidian-webclipper.svg"
+        },
+        {
+          "id": "ocr",
+          "name": "Ocr",
+          "path": "icons/custom-folder-ocr.svg"
+        },
+        {
+          "id": "one-piece",
+          "name": "One Piece",
+          "path": "icons/custom-folder-one-piece.svg"
+        },
+        {
+          "id": "org-mode",
+          "name": "Org Mode",
+          "path": "icons/custom-folder-org-mode.svg"
+        },
+        {
+          "id": "paint",
+          "name": "Paint",
+          "path": "icons/custom-folder-paint.svg"
+        },
+        {
+          "id": "persepolis",
+          "name": "Persepolis",
+          "path": "icons/custom-folder-persepolis.svg"
+        },
+        {
+          "id": "personal",
+          "name": "Personal",
+          "path": "icons/custom-folder-personal.svg"
+        },
+        {
+          "id": "piano",
+          "name": "Piano",
+          "path": "icons/custom-folder-piano.svg"
+        },
+        {
+          "id": "pictures",
+          "name": "Pictures",
+          "path": "icons/custom-folder-pictures.svg"
+        },
+        {
+          "id": "pokemon",
+          "name": "Pokemon",
+          "path": "icons/custom-folder-pokemon.svg"
+        },
+        {
+          "id": "printer",
+          "name": "Printer",
+          "path": "icons/custom-folder-printer.svg"
+        },
+        {
+          "id": "printer-symbolic",
+          "name": "Printer Symbolic",
+          "path": "icons/custom-folder-printer-symbolic.svg"
+        },
+        {
+          "id": "protondrive",
+          "name": "Protondrive",
+          "path": "icons/custom-folder-protondrive.svg"
+        },
+        {
+          "id": "pygame",
+          "name": "Pygame",
+          "path": "icons/custom-folder-pygame.svg"
+        },
+        {
+          "id": "python",
+          "name": "Python",
+          "path": "icons/custom-folder-python.svg"
+        },
+        {
+          "id": "qbittorrent",
+          "name": "Qbittorrent",
+          "path": "icons/custom-folder-qbittorrent.svg"
+        },
+        {
+          "id": "rainbow",
+          "name": "Rainbow",
+          "path": "icons/custom-folder-rainbow.svg"
+        },
+        {
+          "id": "reddit",
+          "name": "Reddit",
+          "path": "icons/custom-folder-reddit.svg"
+        },
+        {
+          "id": "scans",
+          "name": "Scans",
+          "path": "icons/custom-folder-scans.svg"
+        },
+        {
+          "id": "screenshots",
+          "name": "Screenshots",
+          "path": "icons/custom-folder-screenshots.svg"
+        },
+        {
+          "id": "sheet-music",
+          "name": "Sheet Music",
+          "path": "icons/custom-folder-sheet-music.svg"
+        },
+        {
+          "id": "spotify",
+          "name": "Spotify",
+          "path": "icons/custom-folder-spotify.svg"
+        },
+        {
+          "id": "steam",
+          "name": "Steam",
+          "path": "icons/custom-folder-steam.svg"
+        },
+        {
+          "id": "syncthing",
+          "name": "Syncthing",
+          "path": "icons/custom-folder-syncthing.svg"
+        },
+        {
+          "id": "temporary",
+          "name": "Temporary",
+          "path": "icons/custom-folder-temporary.svg"
+        },
+        {
+          "id": "text-to-speech",
+          "name": "Text To Speech",
+          "path": "icons/custom-folder-text-to-speech.svg"
+        },
+        {
+          "id": "tmm",
+          "name": "Tmm",
+          "path": "icons/custom-folder-tmm.svg"
+        },
+        {
+          "id": "torrent",
+          "name": "Torrent",
+          "path": "icons/custom-folder-torrent.svg"
+        },
+        {
+          "id": "unity",
+          "name": "Unity",
+          "path": "icons/custom-folder-unity.svg"
+        },
+        {
+          "id": "utorrent",
+          "name": "Utorrent",
+          "path": "icons/custom-folder-utorrent.svg"
+        },
+        {
+          "id": "videos",
+          "name": "Videos",
+          "path": "icons/custom-folder-videos.svg"
+        },
+        {
+          "id": "virtualbox",
+          "name": "Virtualbox",
+          "path": "icons/custom-folder-virtualbox.svg"
+        },
+        {
+          "id": "visual-studio-code",
+          "name": "Visual Studio Code",
+          "path": "icons/custom-folder-visual-studio-code.svg"
+        },
+        {
+          "id": "vlc",
+          "name": "VLC",
+          "path": "icons/custom-folder-VLC.svg"
+        },
+        {
+          "id": "voicestudio",
+          "name": "Voicestudio",
+          "path": "icons/custom-folder-voicestudio.svg"
+        },
+        {
+          "id": "vscodium",
+          "name": "Vscodium",
+          "path": "icons/custom-folder-vscodium.svg"
+        },
+        {
+          "id": "windows",
+          "name": "Windows",
+          "path": "icons/custom-folder-windows.svg"
+        },
+        {
+          "id": "worldmap",
+          "name": "Worldmap",
+          "path": "icons/custom-folder-worldmap.svg"
+        },
+        {
+          "id": "writing",
+          "name": "Writing",
+          "path": "icons/custom-folder-writing.svg"
+        },
+        {
+          "id": "xnconvert",
+          "name": "Xnconvert",
+          "path": "icons/custom-folder-xnconvert.svg"
+        },
+        {
+          "id": "youtube",
+          "name": "Youtube",
+          "path": "icons/custom-folder-youtube.svg"
+        },
+        {
+          "id": "yt-dlp",
+          "name": "Yt Dlp",
+          "path": "icons/custom-folder-yt-dlp.svg"
+        },
+        {
+          "id": "zipper",
+          "name": "Zipper",
+          "path": "icons/custom-folder-zipper.svg"
+        }
+      ]
+    }
+  ]
+}

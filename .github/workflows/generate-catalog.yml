@@ -9,8 +9,12 @@ on:
       - 'connectors/packages/**'
       - 'schemas/connector.schema.json'
       - 'scripts/validate-connectors.py'
+      - 'icon-packs/definitions/**'
+      - 'scripts/icon-packs/**'
       - '.github/workflows/generate-catalog.yml'
   workflow_dispatch:
+  schedule:
+    - cron: '43 4 * * *'
 
 concurrency:
   group: store-catalog-generation
@@ -272,10 +276,19 @@ jobs:
           python -m pip install jsonschema==4.25.1
           python scripts/validate-connectors.py --write
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Validate icon pack sources and generate catalog
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/icon-packs/generate.cjs
+
       - name: Commit catalog, packages, and gallery updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add catalog.json overlays/*/manifest.json themes/catalog.json themes/*/*.folicontheme themes/*/theme.json README.md connectors/catalog.json
+          git add catalog.json overlays/*/manifest.json themes/catalog.json themes/*/*.folicontheme themes/*/theme.json README.md connectors/catalog.json icon-packs/catalog.json
           git diff --staged --quiet || git commit -m "chore: update catalogs, theme packages, and galleries [skip ci]"
           git push
