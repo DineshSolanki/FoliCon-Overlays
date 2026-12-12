@@ -520,20 +520,21 @@
       "required": ["document", "variables"],
       "additionalProperties": false
     },
+    "artworkMatch": {
+      "type": "object",
+      "properties": {
+        "pointer": { "$ref": "#/$defs/pointer" },
+        "equalsValue": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "valuePointer": { "$ref": "#/$defs/pointer" }
+      },
+      "required": ["pointer", "equalsValue", "valuePointer"],
+      "additionalProperties": false
+    },
     "artworkValue": {
       "type": "object",
       "properties": {
         "pointer": { "$ref": "#/$defs/pointer" },
-        "firstMatch": {
-          "type": "object",
-          "properties": {
-            "pointer": { "$ref": "#/$defs/pointer" },
-            "equalsValue": { "type": "string", "minLength": 1, "maxLength": 100 },
-            "valuePointer": { "$ref": "#/$defs/pointer" }
-          },
-          "required": ["pointer", "equalsValue", "valuePointer"],
-          "additionalProperties": false
-        }
+        "firstMatch": { "$ref": "#/$defs/artworkMatch" }
       },
       "required": ["pointer"],
       "additionalProperties": false
@@ -681,6 +682,9 @@
               "type": "object",
               "properties": {
                 "original": { "$ref": "#/$defs/pointer" },
+                "fullMatch": { "$ref": "#/$defs/artworkMatch" },
+                "thumbnailMatch": { "$ref": "#/$defs/artworkMatch" },
+                "originalMatch": { "$ref": "#/$defs/artworkMatch" },
                 "full": {
                   "type": "string",
                   "pattern": "^(?:/(?:[^~/\\u0000-\\u001f]|~[01])*)+$",
@@ -733,6 +737,9 @@
           "type": "object",
           "properties": {
             "original": { "$ref": "#/$defs/pointer" },
+            "fullMatch": { "$ref": "#/$defs/artworkMatch" },
+            "thumbnailMatch": { "$ref": "#/$defs/artworkMatch" },
+            "originalMatch": { "$ref": "#/$defs/artworkMatch" },
             "thumbnail": {
               "type": "string",
               "pattern": "^(?:/(?:[^~/\\u0000-\\u001f]|~[01])*)+$",
